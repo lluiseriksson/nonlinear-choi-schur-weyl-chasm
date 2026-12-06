@@ -175,7 +175,7 @@ theorem binom_sym_n2 (r : Nat) : binom (r + 1) r = r + 1 := by
   have hsub : r + 1 - r = 1 := by omega
   rw [hsym, hsub, h1]
 
-/-! ## Section 2: Exact Pieri Identities and Adjoint-Determinant Thresholds (Theorem 3.1) -/
+/-! ## Section 2: Exact Pieri Identities and Adjoint-Determinant Thresholds (Theorem 3.2) -/
 
 /-- Exact Pieri polynomial identity for `n = 2`:
     `e_1(x,y)^2 - e_2(x,y) = x^2 + xy + y^2 = s_{(2)}(x,y)`. -/
@@ -221,7 +221,7 @@ theorem adjoint_threshold_strict_mono (n k1 k2 : Nat)
   have hcomm : k1 * k2 = k2 * k1 := Nat.mul_comm k1 k2
   omega
 
-/-- Theorem 3.1 breaks the quadratic threshold `2n` for every `n >= 3`:
+/-- Theorem 3.2 breaks the quadratic threshold `2n` for every `n >= 3`:
     `K_NL(n, 1, n) >= n^2 > 2n`. -/
 theorem adjoint_breaks_quadratic_threshold (n : Nat) (hn : n ≥ 3) : n * n > 2 * n := by
   have h : n * n ≥ 3 * n := Nat.mul_le_mul_right n hn
@@ -339,7 +339,7 @@ theorem curvature_isotropic_attainment (R : Int) :
 theorem curvature_n2_d4_breaks_2n :
     (9 - 2 * 4 : Int) = 1 ∧ 9 * 2 = 9 * (2 * (2 - 1)) := by decide
 
-/-! ## Section 4: Exact Projective Unitary d-Designs in PSU(2) (Theorem 2.1) -/
+/-! ## Section 4: Exact Projective Unitary d-Designs in PSU(2) (Theorem 2.3) -/
 
 /-- Exact Gaussian integers `Z[i]`. -/
 structure GInt where
@@ -381,7 +381,7 @@ theorem a4_all_norm_four :
 /-- Entry `(r, c)` of the scaled `Sym^2(U)` representation (3x3, scaled by 4 in `Z[i]`,
     using unnormalized symmetric basis `{x^2, sqrt(2)*xy, y^2}` with exact `sqrt(2)` weights
     handled by tracking the squared parity `w(r) = 2` if `r = 1` else `1`).
-    Specifically, `M(r, c)` equals `4 * sqrt(w(r) / w(c)) * rho_{(2)}(U)_{r,c}` in `Z[i]`! -/
+    Specifically, `M(r, c)` equals `4 * sqrt(w(c) / w(r)) * rho_{(2)}(U)_{r,c}` in `Z[i]`! -/
 def sym2Raw (q : Q4) (r c : Fin 3) : GInt :=
   let u00 : GInt := ⟨q.a, q.b⟩
   let u01 : GInt := ⟨q.c, q.d⟩
@@ -422,7 +422,7 @@ def checkA4Sym2Det : Bool :=
     let s := A4_list.foldl (fun acc q => GInt.add acc (sym2Raw q r1 c1)) GInt.zero
     decide (s = GInt.zero)
 
-/-- Theorem 2.1 (Explicit Projective Unitary 2-Design in PSU(2)):
+/-- Theorem 2.3 (Explicit Projective Unitary 2-Design in PSU(2)):
     The 12-element chiral tetrahedral group `A4` satisfies EXACT Peter-Weyl
     orthogonality across all 100 matrix-entry pairs of `rho_{(2)} + rho_{(1,1)}`,
     proving `K_NL(2, m, 2) <= 12` for EVERY output dimension `m >= 1`. -/
@@ -519,10 +519,10 @@ theorem a5_proj_5design_sharp :
     a5CharSum 5 = ZPhi.ofInt 0 ∧
     a5CharSum 6 = ZPhi.ofInt 60 := by decide
 
-/-! ## Section 5: Exact Heisenberg-Weyl Saturation in SU(2) and SU(3) (Theorem 3.1) -/
+/-! ## Section 5: Exact Heisenberg-Weyl Saturation in SU(2) and SU(3) (Theorem 3.2) -/
 
 /-- Exact 4-element Heisenberg-Weyl basis in `SU(2)` over `Z[i]`:
-    `{I, i*X, i*Z, i*X*Z}` (determinant `1`, pairwise Hilbert-Schmidt orthogonal). -/
+    `{I, i*X, i*Z, X*Z = (i*Z)*(i*X)}` (determinant `1`, pairwise Hilbert-Schmidt orthogonal). -/
 abbrev Mat2G := Fin 2 -> Fin 2 -> GInt
 
 def hw2 (idx : Fin 4) : Mat2G :=
@@ -592,7 +592,7 @@ def hsInner3E (A B : Fin 3 -> Fin 3 -> EInt) : EInt :=
     (List.finRange 3).foldl (fun acc2 c =>
       EInt.add acc2 (EInt.mul (EInt.conj (A r c)) (B r c))) acc) EInt.zero
 
-/-- Exact Heisenberg-Weyl `SU(3)` saturation (Theorem 3.1): all 9 matrices `X^a Z^b`
+/-- Exact Heisenberg-Weyl `SU(3)` saturation (Theorem 3.2): all 9 matrices `X^a Z^b`
     have `det = 1` and `|Tr(U_i^* U_j)|^2 = 9 * delta_{ij}`, yielding Gram matrix
     `9 I_9 - (c + 1) J_9` and exact threshold `c_*(3, k) = (9 - k) / k` for `1 <= k <= 9`. -/
 theorem hw_n3_exact_saturation :
@@ -605,7 +605,7 @@ theorem hw_n3_exact_saturation :
             let tr := hsInner3E (hw3 a1 b1) (hw3 a2 b2)
             decide (tr.normSq = if a1 = a2 && b1 = b2 then 9 else 0))))) = true := by decide
 
-/-! ## Section 6: Exact Indefinite Schur-Multiplier Witness (Theorem 2.3) -/
+/-! ## Section 6: Exact Indefinite Schur-Multiplier Witness (Theorem 2.6) -/
 
 /-- Exact 3x3 scaled Schur multiplier `M = [[4,-3,-3],[-3,4,-3],[-3,-3,4]]`:
     (1) `M` is strictly indefinite (`1^T M 1 = -6 < 0`), yet

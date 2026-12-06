@@ -63,7 +63,7 @@ and Exponential Growth of the $k$-Positivity Threshold}}
 By Choi's classical theorem (1975), a linear map $\Phi : M_n(\C) \to M_m(\C)$ is completely positive if and only if it is $\min(n,m)$-positive; in particular, every positive linear functional ($m=1$) is automatically completely positive ($K_{\Lin}(n,1,1)=1$). For \emph{nonlinear} homogeneous degree-$d$ polynomial maps $\Phi(X) = \Psi(X^{\otimes d})$ in the sense of And\^o and Choi (1986), the optimal $k$-positivity threshold $K_{\NL}(n,m,d)$ exhibits radically different behavior. We establish five exact structural theorems governing nonlinear $k$-positivity and complete positivity across arbitrary dimensions $n,m \ge 1$ and degrees $d \ge 1$:
 
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Universal Non-Covariant Equivalence and Projective Unitary $d$-Designs (Theorem~\ref{thm:universal-design}):} Dropping all $\U(n)$-covariance assumptions, we prove via Schur--Weyl duality and Peter--Weyl orthogonality on $\PSU(n)$ that $\Phi$ is nonlinearly completely positive ($\NL$-$\CP$) if and only if it is $\NL$-$k$-$\mathrm{P}$ for $k$ equal to the cardinality of any weighted projective unitary $d$-design in $\PSU(n)$, and equivalently if and only if $\Psi|_{\mathcal{A}_{n,d}}$ is linearly completely positive on $\mathcal{A}_{n,d} = \End_{S_d}((\C^n)^{\otimes d})$. There is \emph{zero non-covariant gap}. Explicitly, for all $m \ge 1$, the chiral polyhedral groups $A_4, S_4, A_5 \subset \PSU(2)$ yield $K_{\NL}(2,m,2) \le 12$, $K_{\NL}(2,m,3) \le 24$, and $K_{\NL}(2,m,4) \le K_{\NL}(2,m,5) \le 60$.
+  \item \textbf{Universal Non-Covariant Equivalence and Projective Unitary $d$-Designs (Theorem~\ref{thm:universal-design}):} Dropping all $\U(n)$-covariance assumptions, we prove via Schur--Weyl duality and Peter--Weyl orthogonality on $\PSU(n)$ that $\Phi$ is nonlinearly completely positive ($\NL$-$\CP$) if and only if it is $\NL$-$k$-$\mathrm{P}$ for $k$ equal to the cardinality of any weighted projective unitary $d$-design in $\PSU(n)$, and equivalently if and only if $\Psi|_{\mathcal{A}_{n,d}}$ is linearly completely positive on $\mathcal{A}_{n,d} = \End_{S_d}((\C^n)^{\otimes d})$. There is \emph{zero non-covariant gap}. Explicitly, for all $m \ge 1$, the chiral polyhedral groups $A_4, S_4, A_5 \subset \PSU(2)$ yield $K_{\NL}(2,m,2) \le 12$, $K_{\NL}(2,m,3) \le 24$, $K_{\NL}(2,m,4) \le 60$, and $K_{\NL}(2,m,5) \le 60$.
   \item \textbf{Classification of Non-Covariant Schur-Multiplied Quadratic Maps (Theorem~\ref{thm:schur-quad}):} For every $n \ge 2$, Hermitian $M \in M_n(\C)$, and $\alpha,\beta \in \R$, the map $\Phi_{M,\alpha,\beta}(X) = M \circ (\alpha(\Tr X)X + \beta X^2)$ is $\NL$-$\CP$ if and only if $(\alpha+\beta)M \ge 0$ and $(\alpha-\beta)M_{(-r,-r)} \ge 0$ for all $1 \le r \le n$. In particular, $M \circ ((\Tr X)X - X^2)$ is $\NL$-$\CP$ if and only if all $(n-1)\times(n-1)$ principal submatrices of $M$ are positive semidefinite, admitting \emph{strictly indefinite} Schur multipliers ($\lambda_{\min}(M) < 0$) for every $n \ge 3$.
   \item \textbf{Exact All-$n$, All-$k$ Adjoint--Determinant Law (Theorem~\ref{thm:adjoint-det}):} For every $n \ge 2$ and every $k \ge 1$, the scalar degree-$n$ polynomial $\Phi_{n,c}(X) = s_{(2,1^{n-2})}(X) - c\det(X) = \Tr(X)\Tr(\bigwedge^{n-1}X) - (c+1)\det(X)$ is $\NL$-$k$-$\mathrm{P}$ if and only if $c \le \max\!\big(0, \frac{n^2-k}{k}\big)$, with exact saturation at every $k \le n^2$ by the Heisenberg--Weyl unitary basis in $\SU(n)$. Thus $K_{\NL}(n,1,n) \ge n^2$, breaking the quadratic threshold $2n$ for all $n \ge 3$.
   \item \textbf{Box-Duality Polynomials and Exponential Explosion (Theorem~\ref{thm:box-duality}):} For every $n \ge 2$, $r \ge 1$, and partition $\mu \subseteq (r^n)$ with box complement $\mu^\vee$ and Schur dimension $D_\mu = d_\mu(n)$, the polynomial $s_\mu(X)s_{\mu^\vee}(X) - (c+1)\det(X)^r$ is $\NL$-$k$-$\mathrm{P}$ for all $c \le \frac{D_\mu - k}{k}$ yet never $\NL$-$\CP$ for $c > 0$. Consequently $K_{\NL}(n,1,rn) \ge \max_{\mu \subseteq (r^n)} d_\mu(n) \ge \binom{n+r-1}{r}$, giving unbounded polynomial growth $\Omega_n(d^{n-1})$ in fixed dimension (including $K_{\NL}(2,1,2r) \ge r+1$) and \emph{exponential explosion} $K_{\NL}(n,1,n^2) \ge \binom{2n-1}{n} \ge \frac{4^{n-1}}{n}$.
@@ -90,7 +90,7 @@ Let $\Phi : M_n(\C) \to M_m(\C)$ be a (not necessarily linear) map. For an integ
 We say that $\Phi$ is \emph{nonlinearly $k$-positive} ($\NL$-$k$-$\mathrm{P}$) if $\Phi^{(k)}(X) \ge 0$ for every positive semidefinite block matrix $X = [X_{ij}]_{i,j=1}^k \in M_k(M_n(\C))_+$, and \emph{nonlinearly completely positive} ($\NL$-$\CP$) if $\Phi$ is $\NL$-$k$-$\mathrm{P}$ for all $k \ge 1$.
 \end{definition}
 
-When $\Phi : M_n(\C) \to M_m(\C)$ is a homogeneous polynomial map of degree $d \ge 1$ in the entries of $X$, every such map admits a (non-unique) linearization $\Phi(X) = \Psi(X^{\otimes d})$ for a linear map $\Psi : M_n(\C)^{\otimes d} \to M_m(\C)$. Define the optimal homogeneous nonlinear $k$-positivity threshold:
+When $\Phi : M_n(\C) \to M_m(\C)$ is a complex (holomorphic) homogeneous polynomial map of degree $d \ge 1$ in the matrix entries $\{X_{ij}\}$ (i.e.\ excluding mixed $(X,\overline{X})$ $*$-polynomials), every such map admits a (non-unique) linearization $\Phi(X) = \Psi(X^{\otimes d})$ for a linear map $\Psi : M_n(\C)^{\otimes d} \to M_m(\C)$. Define the optimal homogeneous nonlinear $k$-positivity threshold:
 \begin{equation}\label{eq:KNL-def}
   K_{\NL}(n,m,d) := \inf\left\{ k \ge 1 :
   \begin{array}{@{}l@{}}
@@ -99,7 +99,7 @@ When $\Phi : M_n(\C) \to M_m(\C)$ is a homogeneous polynomial map of degree $d \
   \end{array}
   \right\}.
 \end{equation}
-For $d=1$, Choi's theorem gives $K_{\NL}(n,m,1) = K_{\Lin}(n,m,1) = \min(n,m)$, so $K_{\NL}(n,1,1) = 1$. For $d \ge 2$, however, two fundamental questions arise---highlighted in operator-algebraic positivity theory \cite{AndoChoi1986,HiaiSano2012,BeltitaNeeb2012,BeltonGuillotKharePutinar2016} and recently sharpened in the context of Schur multipliers and quadratic maps \cite{MathOverflow211274,ErikssonSchur2026}:
+Notice that embedding scalar maps $\phi : M_n(\C) \to \C$ into $M_m(\C)$ via $\Phi(X) = \phi(X) E_{11}$ yields the elementary monotonicity $K_{\NL}(n,1,d) \le K_{\NL}(n,m,d)$ for all $m \ge 1$. For $d=1$, Choi's theorem gives $K_{\NL}(n,m,1) = K_{\Lin}(n,m,1) = \min(n,m)$, so $K_{\NL}(n,1,1) = 1$. For $d \ge 2$, however, two fundamental questions arise---highlighted in operator-algebraic positivity theory \cite{AndoChoi1986,HiaiSano2012,BeltitaNeeb2012,BeltitaNeeb2015,BeltonGuillotKharePutinar2016} and recently sharpened in the context of Schur multipliers and quadratic maps \cite{MathOverflow211274,ErikssonSchur2026}:
 \begin{enumerate}[label=(\textbf{Q\arabic*}),leftmargin=*]
   \item \textbf{Finiteness and the non-covariant gap:} Is $K_{\NL}(n,m,d) < \infty$ for all $n,m,d \ge 1$? Without $\U(n)$-covariance (for example, for Schur-multiplied polynomial maps $M \circ P(X)$), does there exist any separation between $\NL$-$\CP$ and linear complete positivity of $\Psi$ restricted to the tensor-power span $\mathcal{A}_{n,d} = \spanop\{X^{\otimes d}\}$?
   \item \textbf{Asymptotic growth of $K_{\NL}(n,1,d)$:} Even for scalar-valued ($m=1$) $\U(n)$-invariant homogeneous polynomials, how fast does $K_{\NL}(n,1,d)$ grow with the matrix size $n$ and the degree $d$? In particular, can $K_{\NL}(n,1,d)$ break linear-in-$n$ thresholds such as $k = 2n$, grow unboundedly with $d$ in fixed dimension $n=2$, or grow exponentially in $n$?
@@ -208,7 +208,7 @@ For every $n,d \ge 1$, $\spanop_{\C}\{X^{\otimes d} : X \in M_n(\C)\} = \spanop_
 \end{lemma}
 
 \begin{proof}
-Because $\U(n)$ is Zariski-dense in $M_n(\C)$ (the Lie algebra $\mathfrak{u}(n)$ spans $M_n(\C)$ over $\C$) and $X \mapsto X^{\otimes d}$ is polynomial, $\spanop_{\C}\{X^{\otimes d} : X \in M_n(\C)\} = \spanop_{\C}\{U^{\otimes d} : U \in \U(n)\}$. The latter is a finite-dimensional unital $*$-subalgebra of $\End((\C^n)^{\otimes d})$ whose commutant is $\C[S_d]$ by Schur--Weyl duality; by von Neumann's bicommutant theorem, it equals $\End_{S_d}((\C^n)^{\otimes d}) = \mathcal{A}_{n,d}$. Uniqueness of $\Psi$ on $\mathcal{A}_{n,d}$ and its block decomposition follow from semisimplicity of $\mathcal{A}_{n,d}$.
+Because $\U(n)$ is Zariski-dense in $M_n(\C)$ (the Lie algebra $\mathfrak{u}(n)$ spans $M_n(\C)$ over $\C$) and $X \mapsto X^{\otimes d}$ is polynomial, $\spanop_{\C}\{X^{\otimes d} : X \in M_n(\C)\} = \spanop_{\C}\{U^{\otimes d} : U \in \U(n)\}$. The latter is a finite-dimensional unital $*$-subalgebra of $\End((\C^n)^{\otimes d})$ whose commutant is the image of $\C[S_d]$ in $\End((\C^n)^{\otimes d})$ by Schur--Weyl duality; by von Neumann's bicommutant theorem, it equals $\End_{S_d}((\C^n)^{\otimes d}) = \mathcal{A}_{n,d}$. Uniqueness of $\Psi$ on $\mathcal{A}_{n,d}$ and its block decomposition follow from semisimplicity of $\mathcal{A}_{n,d}$.
 \end{proof}
 
 \begin{definition}[Weighted projective unitary $d$-design]\label{def:design}
@@ -237,7 +237,7 @@ Let $n,m,d \ge 1$, let $\Phi : M_n(\C) \to M_m(\C)$ be \emph{any} homogeneous de
 \end{enumerate}
 In particular, $K_{\NL}(n,m,d) \le k_{\mathrm{design}}(n,d)$ independently of $m$, and there is \emph{zero gap} between $\NL$-$\CP$ and linear complete positivity on $\mathcal{A}_{n,d}$. Moreover, for $n = 2$ and every output dimension $m \ge 1$, the chiral polyhedral subgroups $A_4, S_4, A_5 \subset \SO(3) \cong \PSU(2)$ establish the explicit uniform upper bounds
 \begin{equation}\label{eq:polyhedral-ubs}
-  K_{\NL}(2,m,2) \le 12, \qquad K_{\NL}(2,m,3) \le 24, \qquad K_{\NL}(2,m,4) \le K_{\NL}(2,m,5) \le 60.
+  K_{\NL}(2,m,2) \le 12, \qquad K_{\NL}(2,m,3) \le 24, \qquad K_{\NL}(2,m,4) \le 60, \qquad K_{\NL}(2,m,5) \le 60.
 \end{equation}
 \end{theorem}
 
@@ -278,8 +278,8 @@ Finally, to prove \eqref{eq:polyhedral-ubs} for $n=2$, observe that for any $\la
 All three exact character tables (and direct entrywise Peter--Weyl orthogonality on $A_4$ and $S_4$) are verified without floating-point arithmetic in Lean~4 and SymPy, yielding \eqref{eq:polyhedral-ubs}.
 \end{proof}
 
-\begin{remark}[Relation to Belti\c{t}\u{a}--Neeb \cite{BeltitaNeeb2012} and And\^o--Choi \cite{AndoChoi1986}]
-And\^o and Choi \cite{AndoChoi1986} decomposed general analytic $\NL$-$\CP$ maps into compressions of linear $\CP$ maps on infinite symmetric Fock spaces, and Belti\c{t}\u{a}--Neeb \cite{BeltitaNeeb2012} developed Schur--Weyl duality for polynomial representations of $C^*$-algebras. Theorem~\ref{thm:universal-design} sharpens this picture in the finite-dimensional homogeneous setting by proving that \emph{finitely many} block levels $k = k_{\mathrm{design}}(n,d)$---specifically, a single Gram test matrix built from a projective unitary $d$-design in $\PSU(n)$---already enforce complete positivity of every Choi block $C_\Psi^{(\lambda)}$ with zero cross-block leakage and zero non-covariant gap.
+\begin{remark}[Relation to Belti\c{t}\u{a}--Neeb \cite{BeltitaNeeb2012,BeltitaNeeb2015} and And\^o--Choi \cite{AndoChoi1986}]
+And\^o and Choi \cite{AndoChoi1986} decomposed general analytic $\NL$-$\CP$ maps into compressions of linear $\CP$ maps on infinite symmetric Fock spaces, and Belti\c{t}\u{a}--Neeb \cite{BeltitaNeeb2012,BeltitaNeeb2015} developed Schur--Weyl duality and dilation theory for nonlinear completely positive maps on involutive algebras; in particular, the equivalences $(1)\Leftrightarrow(4)\Leftrightarrow(5)$ specialize their factorization framework to finite-dimensional homogeneous polynomials. The core new structural theorem here is the \emph{finite-level collapse} $(2)\Rightarrow(3)$: a single Gram test matrix of size $k = k_{\mathrm{design}}(n,d)$ built from any weighted projective unitary $d$-design in $\PSU(n)$ already enforces complete positivity of every Choi block $C_\Psi^{(\lambda)}$ with zero cross-block leakage, zero dependence on $m$, and zero non-covariant gap.
 \end{remark}
 
 \begin{corollary}[Scalar $\U(n)$-invariant polynomials and Schur positivity]\label{cor:schur-pos}
@@ -291,7 +291,7 @@ For $\Phi(X) = \sum_\lambda c_\lambda \Tr(\rho_\lambda(X))$, each linear block $
 \end{proof}
 
 \subsection{Complete classification of non-covariant Schur-multiplied quadratic maps}
-Motivated by the interplay between Schur multipliers and nonlinear complete positivity \cite{ErikssonSchur2026}, we apply Theorem~\ref{thm:universal-design} to non-covariant quadratic maps obtained by Hadamard-multiplying a $\U(n)$-covariant quadratic map by a fixed matrix $M \in M_n(\C)$. For Hadamard powers $\Phi_M(X) = M \circ X^{\circ d}$, testing $X = J_n$ ($k=1$) immediately gives $\NL$-$1$-$\mathrm{P} \iff M \ge 0 \iff \NL$-$\CP$ (by the Schur product theorem). For non-entrywise quadratic maps, the picture is far richer.
+Motivated by the interplay between Schur multipliers and nonlinear complete positivity \cite{Bhatia2007,ErikssonSchur2026}, we apply Theorem~\ref{thm:universal-design} to non-covariant quadratic maps obtained by Hadamard-multiplying a $\U(n)$-covariant quadratic map by a fixed matrix $M \in M_n(\C)$. For Hadamard powers $\Phi_M(X) = M \circ X^{\circ d}$, testing $X = J_n$ ($k=1$) immediately gives $\NL$-$1$-$\mathrm{P} \iff M \ge 0 \iff \NL$-$\CP$ (by the Schur product theorem \cite{Bhatia2007}). For non-entrywise quadratic maps, the picture is far richer.
 
 \begin{theorem}[Non-covariant Schur-multiplied quadratic maps]\label{thm:schur-quad}
 Let $n \ge 2$, let $M \in M_n(\C)$ be Hermitian, and let $\alpha, \beta \in \R$. Define the homogeneous quadratic map $\Phi_{M,\alpha,\beta} : M_n(\C) \to M_n(\C)$ by
@@ -306,8 +306,9 @@ where $M_{(-r,-r)} \in M_{n-1}(\C)$ denotes the principal submatrix obtained by 
 
 In particular:
 \begin{enumerate}[label=(\roman*),nosep]
-  \item If $\alpha + \beta > 0$ and $\alpha - \beta \ge 0$ (including $M \circ (\Tr X)X$ and $M \circ X^2$), then $\Phi_{M,\alpha,\beta}$ is $\NL$-$\CP \iff M \ge 0$.
+  \item If $\alpha + \beta > 0$ and $\alpha - \beta \ge 0$ (for example $M \circ (\Tr X)X$ and $M \circ ((\Tr X)X + X^2)$), then $\Phi_{M,\alpha,\beta}$ is $\NL$-$\CP \iff M \ge 0$.
   \item If $\alpha + \beta = 0$ and $\alpha - \beta > 0$, i.e.\ $\Phi_M(X) = M \circ ((\Tr X)X - X^2)$ (up to positive scalar), then $\Phi_M$ is $\NL$-$\CP$ if and only if every $(n-1)\times(n-1)$ principal submatrix of $M$ is positive semidefinite. For every $n \ge 3$, there exist \emph{strictly indefinite} Hermitian matrices $M$ ($\lambda_{\min}(M) < 0$) for which $\Phi_M$ is $\NL$-$\CP$; explicitly, for $n=3$ and $M(t) = (1-t)I_3 + t J_3$ with $t = -\tfrac{3}{4}$, $\lambda_{\min}(M) = -\tfrac{1}{2} < 0$ yet $\Phi_M$ is $\NL$-$\CP$.
+  \item If $\alpha + \beta > 0$ and $\alpha - \beta < 0$ (in particular $M \circ X^2$, where $\alpha = 0, \beta = 1$), then \eqref{eq:schur-quad-cond} forces both $M \ge 0$ and $-M_{(-r,-r)} \ge 0$ for every $r$, whence $\Phi_{M,\alpha,\beta}$ is $\NL$-$\CP \iff M = 0$ (reflecting that $X \mapsto X^2$ is not $\NL$-$\CP$ for $n \ge 2$).
 \end{enumerate}
 \end{theorem}
 
@@ -375,7 +376,7 @@ Fix a unit generator $e_{\det} \in \mathbb{S}_{(r^n)}(\C^n) \cong \C$, so that $
 \[
   \sum_{i,j=1}^k \bar{v}_i v_j\, \det(X_{ij})^r \;=\; \Big\|\sum_{i=1}^k v_i\, \mathbb{S}_{(r^n)}(A_i)e_{\det}\Big\|_2^2.
 \]
-If this norm is $0$, \eqref{eq:master-ineq} holds trivially; otherwise let $\xi \in \mathbb{S}_{(r^n)}(\C^R)$ be the unit vector parallel to $\sum_{i=1}^k v_i \mathbb{S}_{(r^n)}(A_i) e_{\det}$. By naturality of the Littlewood--Richardson projector under linear maps $A_i : \C^n \to \C^R$,
+If this norm is $0$, \eqref{eq:master-ineq} holds trivially; otherwise let $\xi \in \mathbb{S}_{(r^n)}(\C^R)$ be the unit vector parallel to $\sum_{i=1}^k v_i \mathbb{S}_{(r^n)}(A_i) e_{\det}$. Note that the standard coordinate isometry $\iota : \C^n \hookrightarrow \C^R$ induces isometric embeddings of the Weyl modules $\mathbb{S}_\mu(\C^n) \hookrightarrow \mathbb{S}_\mu(\C^R)$, $\mathbb{S}_{\mu^\vee}(\C^n) \hookrightarrow \mathbb{S}_{\mu^\vee}(\C^R)$, and $\mathbb{S}_{(r^n)}(\C^n) \hookrightarrow \mathbb{S}_{(r^n)}(\C^R)$, and the entire highest-weight space of $\GL_R$-weight $(r^n, 0^{R-n})$ inside $\mathbb{S}_\mu(\C^R) \otimes \mathbb{S}_{\mu^\vee}(\C^R)$ lies inside $\mathbb{S}_\mu(\C^n) \otimes \mathbb{S}_{\mu^\vee}(\C^n)$. Consequently, the isometric normalization of $\Pi_{(r^n)}^{(R)}$ is independent of $R \ge n$, and by $\GL$-naturality of the Littlewood--Richardson projector under linear maps $A_i : \C^n \to \C^R$,
 \[
   \mathbb{S}_{(r^n)}(A_i) e_{\det} \;=\; \Pi_{(r^n)}^{(R)} \circ \big(\mathbb{S}_\mu(A_i) \otimes \mathbb{S}_{\mu^\vee}(A_i)\big)\, \omega_n,
 \]
@@ -585,13 +586,18 @@ Theorem~\ref{thm:adjoint-det} shows $M_{(1),1}(R) \equiv n^{-1/2}$ is constant i
 \paragraph{Acknowledgments and AI Disclosure.}
 This work was conducted within the AIRR.SCIENCE autonomous research framework. Symbolic exploration, proof drafting, Lean~4 formalization, and verification scripts were developed with the assistance of Google Antigravity, with every formal proof machine-checked independently by the Lean~4.36.0 kernel and zero-float SymPy test suite. The author thanks sibling research threads in the AIRR family whose Schur-multiplier investigations \cite{ErikssonSchur2026} motivated Theorem~\ref{thm:schur-quad} and Question~(\textbf{Q1}).
 
+{\small
 \begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
 
 \bibitem{AndoChoi1986}
 T.~And\^o and M.-D.~Choi, \emph{Non-linear completely positive maps}, in: Aspects of Positivity in Functional Analysis (R.~Nagel, U.~Schlotterbeck, and M.~P.~H.~Wolff, eds.), North-Holland Math.\ Stud.\ \textbf{122}, North-Holland, Amsterdam, 1986, pp.~3--13.
 
 \bibitem{BeltitaNeeb2012}
 D.~Belti\c{t}\u{a} and K.-H.~Neeb, \emph{Schur--Weyl theory for $C^*$-algebras}, Math.\ Nachr.\ \textbf{285} (2012), no.~10, 1170--1198.
+
+\bibitem{BeltitaNeeb2015}
+D.~Belti\c{t}\u{a} and K.-H.~Neeb, \emph{Nonlinear completely positive maps and dilation theory for real involutive algebras}, Integral Equations Operator Theory \textbf{83} (2015), no.~4, 517--562.
 
 \bibitem{BeltonGuillotKharePutinar2016}
 A.~Belton, D.~Guillot, A.~Khare, and M.~Putinar, \emph{Matrix positivity preservers in fixed dimension.~I}, Adv.\ Math.\ \textbf{298} (2016), 325--368.
@@ -618,7 +624,7 @@ D.~Gross, K.~Audenaert, and J.~Eisert, \emph{Evenly distributed unitaries: on th
 F.~Hiai and T.~Sano, \emph{Loewner matrices of matrix convex and monotone functions}, J.\ Math.\ Soc.\ Japan \textbf{64} (2012), no.~2, 343--364.
 
 \bibitem{MathOverflow211274}
-MathOverflow Question \#211274, \emph{Nonlinear $k$-positive maps and complete positivity of homogeneous matrix polynomials}, \url{https://mathoverflow.net/questions/211274}.
+MathOverflow Question \#211274, \emph{Non-linear positive map}, \url{https://mathoverflow.net/questions/211274}.
 
 \bibitem{RoyScott2009}
 A.~Roy and A.~J.~Scott, \emph{Unitary designs and codes}, Des.\ Codes Cryptogr.\ \textbf{53} (2009), no.~1, 13--31.
@@ -627,5 +633,6 @@ A.~Roy and A.~J.~Scott, \emph{Unitary designs and codes}, Des.\ Codes Cryptogr.\
 P.~D.~Seymour and T.~Zaslavsky, \emph{Averaging sets: a generalization of mean values and spherical designs}, Adv.\ Math.\ \textbf{52} (1984), no.~3, 213--240.
 
 \end{thebibliography}
+}
 
 \end{document}

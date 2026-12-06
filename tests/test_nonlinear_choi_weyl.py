@@ -14,8 +14,8 @@ def test_zero_float_ast_audit():
     assert res["violations"] == 0
 
 
-def test_theorem_2_1_projective_designs_and_isolation():
-    res = v.verify_theorem_2_1_projective_designs()
+def test_theorem_2_3_projective_designs_and_isolation():
+    res = v.verify_theorem_2_3_projective_designs()
     assert res["A4_2design_exact"] is True
     assert res["A4_fails_3design"] is True
     assert res["S4_3design_exact"] is True
@@ -24,16 +24,17 @@ def test_theorem_2_1_projective_designs_and_isolation():
     assert res["noncovariant_PeterWeyl_A4_isolation"] == "EXACT_MATCH"
 
 
-def test_theorem_2_3_schur_multiplied_quadratic():
-    res = v.verify_theorem_2_3_schur_multiplied()
+def test_theorem_2_6_schur_multiplied_quadratic():
+    res = v.verify_theorem_2_6_schur_multiplied()
     assert res["n=2"]["exact_factorization"] is True
     assert res["n=3"]["exact_factorization"] is True
     assert res["indefinite_n3_witness_min_eig_M"] == "-1/2"
     assert res["indefinite_n3_witness_min_eig_2x2_principal"] == "1/4"
+    assert res["x2_I3_min_eig_CW"] == "-1/2"
 
 
-def test_theorem_3_1_heisenberg_weyl_saturation():
-    res = v.verify_theorem_3_1_heisenberg_weyl()
+def test_theorem_3_2_heisenberg_weyl_saturation():
+    res = v.verify_theorem_3_2_heisenberg_weyl()
     for n in (2, 3, 4, 5):
         assert res[f"n={n}"]["exact"] is True
         assert res[f"n={n}"]["basis_size"] == n * n

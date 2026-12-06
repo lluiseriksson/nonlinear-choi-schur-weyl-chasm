@@ -133,8 +133,8 @@ def sym_rep(U: sp.Matrix, m: int) -> sp.Matrix:
     return M
 
 
-def verify_theorem_2_1_projective_designs() -> Dict[str, object]:
-    """Verify Theorem 2.1: exact Peter-Weyl orthogonality and Choi-block isolation
+def verify_theorem_2_3_projective_designs() -> Dict[str, object]:
+    """Verify Theorem 2.3: exact Peter-Weyl orthogonality and Choi-block isolation
     on A4 (d=2), S4 (d=3), and A5 (d=4, 5 via exact character ring Q(sqrt(5)))."""
     a4, s4 = build_a4_s4_su2()
 
@@ -251,9 +251,9 @@ def verify_theorem_2_1_projective_designs() -> Dict[str, object]:
     }
 
 
-def verify_theorem_2_3_schur_multiplied() -> Dict[str, object]:
-    """Verify Theorem 2.3: complete classification of non-covariant Schur-multiplied
-    quadratic maps Phi_{M,alpha,beta}(X) = M o (alpha Tr(X) X + beta X^2) for n=2, 3, 4."""
+def verify_theorem_2_6_schur_multiplied() -> Dict[str, object]:
+    """Verify Theorem 2.6: complete classification of non-covariant Schur-multiplied
+    quadratic maps Phi_{M,alpha,beta}(X) = M o (alpha Tr(X) X + beta X^2) for n=2, 3."""
     alpha, beta, t = sp.symbols("alpha beta t", real=True)
     results = {}
     for n in (2, 3):
@@ -334,13 +334,20 @@ def verify_theorem_2_3_schur_multiplied() -> Dict[str, object]:
         sub = M3.extract(idx, idx)
         assert min(sub.eigenvals().keys()) == sp.Rational(1, 4)
 
+    # Verify Theorem 2.6(iii): for M o X^2 (alpha=0, beta=1), C_W has opposite sign -M_{(-r,-r)},
+    # so even M = I_2 has negative eigenvalue -1/2 in C_W (forcing M = 0)!
+    Cw_x2_n2 = Cw.subs({alpha: 0, beta: 1})  # n=3 from last loop iteration; test M = I_3
+    Cw_x2_I3 = Cw_x2_n2.subs({M[i, j]: (1 if i == j else 0) for i in range(3) for j in range(3)})
+    assert min(Cw_x2_I3.eigenvals().keys()) < 0
+
     results["indefinite_n3_witness_min_eig_M"] = str(eigs_M3[0])
     results["indefinite_n3_witness_min_eig_2x2_principal"] = "1/4"
+    results["x2_I3_min_eig_CW"] = str(min(Cw_x2_I3.eigenvals().keys()))
     return results
 
 
-def verify_theorem_3_1_heisenberg_weyl() -> Dict[str, object]:
-    """Verify Theorem 3.1: exact Heisenberg-Weyl saturation G = n^2 I_{n^2}, D = J_{n^2}
+def verify_theorem_3_2_heisenberg_weyl() -> Dict[str, object]:
+    """Verify Theorem 3.2: exact Heisenberg-Weyl saturation G = n^2 I_{n^2}, D = J_{n^2}
     for n = 2, 3, 4, 5 over exact cyclotomic fields Q(zeta_{2n})."""
     summary = {}
     for n in (2, 3, 4, 5):
@@ -405,7 +412,7 @@ def verify_theorem_4_1_box_duality_dimensions() -> Dict[str, object]:
 
 def verify_theorem_5_1_curvature_and_a4_saturation() -> Dict[str, object]:
     """Verify Theorem 5.1: exact algebraic Riemann curvature identity on S_{(2,2)}(C^R)
-    for R=2, 3, 4 symbolically, exact isotropic attainment 2(R-1)/(3R), and exact
+    for R=2, 3 symbolically, exact isotropic attainment 2(R-1)/(3R), and exact
     12-element A4 saturation of s_{(2)}^2 - det^2."""
     # Exact symbolic verification of ||Pi_{(2,2)}(A* otimes B)||^2 = (1/3)(||A||^2||B||^2 + |Tr(A*B)|^2 - 2||A*B||_F^2)
     # for R = 2 and R = 3 using exact rational/symbolic symmetric matrices!
@@ -501,9 +508,9 @@ def verify_theorem_5_1_curvature_and_a4_saturation() -> Dict[str, object]:
 def run_all() -> Dict[str, object]:
     report = {
         "ast_audit": audit_zero_float_ast(pathlib.Path(__file__)),
-        "theorem_2_1": verify_theorem_2_1_projective_designs(),
-        "theorem_2_3": verify_theorem_2_3_schur_multiplied(),
-        "theorem_3_1": verify_theorem_3_1_heisenberg_weyl(),
+        "theorem_2_3": verify_theorem_2_3_projective_designs(),
+        "theorem_2_6": verify_theorem_2_6_schur_multiplied(),
+        "theorem_3_2": verify_theorem_3_2_heisenberg_weyl(),
         "theorem_4_1": verify_theorem_4_1_box_duality_dimensions(),
         "theorem_5_1": verify_theorem_5_1_curvature_and_a4_saturation(),
     }
