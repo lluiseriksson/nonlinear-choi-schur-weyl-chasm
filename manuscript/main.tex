@@ -1,0 +1,631 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\NL}{\mathrm{NL}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\Lin}{\mathrm{Lin}}
+
+\title{\textbf{Nonlinear Choi--Jamio\l{}kowski Duality, Projective Unitary $d$-Designs,\\
+and Exponential Growth of the $k$-Positivity Threshold}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+By Choi's classical theorem (1975), a linear map $\Phi : M_n(\C) \to M_m(\C)$ is completely positive if and only if it is $\min(n,m)$-positive; in particular, every positive linear functional ($m=1$) is automatically completely positive ($K_{\Lin}(n,1,1)=1$). For \emph{nonlinear} homogeneous degree-$d$ polynomial maps $\Phi(X) = \Psi(X^{\otimes d})$ in the sense of And\^o and Choi (1986), the optimal $k$-positivity threshold $K_{\NL}(n,m,d)$ exhibits radically different behavior. We establish five exact structural theorems governing nonlinear $k$-positivity and complete positivity across arbitrary dimensions $n,m \ge 1$ and degrees $d \ge 1$:
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Universal Non-Covariant Equivalence and Projective Unitary $d$-Designs (Theorem~\ref{thm:universal-design}):} Dropping all $\U(n)$-covariance assumptions, we prove via Schur--Weyl duality and Peter--Weyl orthogonality on $\PSU(n)$ that $\Phi$ is nonlinearly completely positive ($\NL$-$\CP$) if and only if it is $\NL$-$k$-$\mathrm{P}$ for $k$ equal to the cardinality of any weighted projective unitary $d$-design in $\PSU(n)$, and equivalently if and only if $\Psi|_{\mathcal{A}_{n,d}}$ is linearly completely positive on $\mathcal{A}_{n,d} = \End_{S_d}((\C^n)^{\otimes d})$. There is \emph{zero non-covariant gap}. Explicitly, for all $m \ge 1$, the chiral polyhedral groups $A_4, S_4, A_5 \subset \PSU(2)$ yield $K_{\NL}(2,m,2) \le 12$, $K_{\NL}(2,m,3) \le 24$, and $K_{\NL}(2,m,4) \le K_{\NL}(2,m,5) \le 60$.
+  \item \textbf{Classification of Non-Covariant Schur-Multiplied Quadratic Maps (Theorem~\ref{thm:schur-quad}):} For every $n \ge 2$, Hermitian $M \in M_n(\C)$, and $\alpha,\beta \in \R$, the map $\Phi_{M,\alpha,\beta}(X) = M \circ (\alpha(\Tr X)X + \beta X^2)$ is $\NL$-$\CP$ if and only if $(\alpha+\beta)M \ge 0$ and $(\alpha-\beta)M_{(-r,-r)} \ge 0$ for all $1 \le r \le n$. In particular, $M \circ ((\Tr X)X - X^2)$ is $\NL$-$\CP$ if and only if all $(n-1)\times(n-1)$ principal submatrices of $M$ are positive semidefinite, admitting \emph{strictly indefinite} Schur multipliers ($\lambda_{\min}(M) < 0$) for every $n \ge 3$.
+  \item \textbf{Exact All-$n$, All-$k$ Adjoint--Determinant Law (Theorem~\ref{thm:adjoint-det}):} For every $n \ge 2$ and every $k \ge 1$, the scalar degree-$n$ polynomial $\Phi_{n,c}(X) = s_{(2,1^{n-2})}(X) - c\det(X) = \Tr(X)\Tr(\bigwedge^{n-1}X) - (c+1)\det(X)$ is $\NL$-$k$-$\mathrm{P}$ if and only if $c \le \max\!\big(0, \frac{n^2-k}{k}\big)$, with exact saturation at every $k \le n^2$ by the Heisenberg--Weyl unitary basis in $\SU(n)$. Thus $K_{\NL}(n,1,n) \ge n^2$, breaking the quadratic threshold $2n$ for all $n \ge 3$.
+  \item \textbf{Box-Duality Polynomials and Exponential Explosion (Theorem~\ref{thm:box-duality}):} For every $n \ge 2$, $r \ge 1$, and partition $\mu \subseteq (r^n)$ with box complement $\mu^\vee$ and Schur dimension $D_\mu = d_\mu(n)$, the polynomial $s_\mu(X)s_{\mu^\vee}(X) - (c+1)\det(X)^r$ is $\NL$-$k$-$\mathrm{P}$ for all $c \le \frac{D_\mu - k}{k}$ yet never $\NL$-$\CP$ for $c > 0$. Consequently $K_{\NL}(n,1,rn) \ge \max_{\mu \subseteq (r^n)} d_\mu(n) \ge \binom{n+r-1}{r}$, giving unbounded polynomial growth $\Omega_n(d^{n-1})$ in fixed dimension (including $K_{\NL}(2,1,2r) \ge r+1$) and \emph{exponential explosion} $K_{\NL}(n,1,n^2) \ge \binom{2n-1}{n} \ge \frac{4^{n-1}}{n}$.
+  \item \textbf{Exact Algebraic Riemann Curvature Norm and $K_{\NL}(2,1,4) \ge 5$ (Theorem~\ref{thm:curvature}):} All lower bounds unify under a single spectral invariant $M_{\mu,r}(R)$ of the Littlewood--Richardson projector $\Pi_{(r^n)}$. For $n=2, r=2$, we prove the exact sharp identity $M_{(2),2}(R) = \sqrt{\frac{2(R-1)}{3R}} < \sqrt{\frac{2}{3}}$ on the algebraic Riemann curvature space $\mathbb{S}_{(2,2)}(\C^R)$ for all $R \ge 2$, proving that $s_{(4)}(X) + s_{(3,1)}(X) - \frac{1}{8}\det(X)^2$ is $\NL$-$4$-$\mathrm{P}$ yet not $\NL$-$\CP$ ($K_{\NL}(2,1,4) \ge 5 > 2n$), while $A_4$ saturates $c_*(12)=0$.
+\end{enumerate}
+
+All core combinatorial, representation-theoretic, curvature-norm, projective-design, Heisenberg--Weyl, and indefinite Schur-multiplier identities are formally verified in a standalone Lean~4.36.0 kernel suite (30~theorems, zero \texttt{sorry}, zero Mathlib dependencies, core axioms only) alongside an AST-audited zero-float exact SymPy test suite.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 46L07, 47B65, 15A45, 20C30, 81P45.\\
+\textbf{Keywords:} nonlinear completely positive maps, And\^o--Choi theorem, $k$-positivity threshold, Schur--Weyl duality, projective unitary $d$-designs, Heisenberg--Weyl basis, Littlewood--Richardson projection, algebraic Riemann curvature tensor.
+
+\section{Introduction}\label{sec:intro}
+
+A central pillar of matrix analysis and quantum information theory is Choi's characterization of completely positive linear maps \cite{Choi1975}: a linear map $\Phi : M_n(\C) \to M_m(\C)$ is completely positive ($\CP$) if and only if its $k$-amplification $\mathrm{id}_k \otimes \Phi$ preserves positive semidefiniteness for $k = \min(n,m)$. In particular, for scalar-valued linear functionals ($m=1$), positivity ($k=1$) already implies complete positivity.
+
+In their foundational 1986 paper, And\^o and Choi \cite{AndoChoi1986} extended complete positivity to \emph{nonlinear} maps between $C^*$-algebras.
+
+\begin{definition}[Nonlinear $k$-positivity and complete positivity \cite{AndoChoi1986}]\label{def:nl-kp}
+Let $\Phi : M_n(\C) \to M_m(\C)$ be a (not necessarily linear) map. For an integer $k \ge 1$, the $k$-th entrywise block amplification $\Phi^{(k)} : M_k(M_n(\C)) \to M_k(M_m(\C))$ is defined by
+\[
+  \Phi^{(k)}\!\big([X_{ij}]_{i,j=1}^k\big) := \big[\Phi(X_{ij})\big]_{i,j=1}^k.
+\]
+We say that $\Phi$ is \emph{nonlinearly $k$-positive} ($\NL$-$k$-$\mathrm{P}$) if $\Phi^{(k)}(X) \ge 0$ for every positive semidefinite block matrix $X = [X_{ij}]_{i,j=1}^k \in M_k(M_n(\C))_+$, and \emph{nonlinearly completely positive} ($\NL$-$\CP$) if $\Phi$ is $\NL$-$k$-$\mathrm{P}$ for all $k \ge 1$.
+\end{definition}
+
+When $\Phi : M_n(\C) \to M_m(\C)$ is a homogeneous polynomial map of degree $d \ge 1$ in the entries of $X$, every such map admits a (non-unique) linearization $\Phi(X) = \Psi(X^{\otimes d})$ for a linear map $\Psi : M_n(\C)^{\otimes d} \to M_m(\C)$. Define the optimal homogeneous nonlinear $k$-positivity threshold:
+\begin{equation}\label{eq:KNL-def}
+  K_{\NL}(n,m,d) := \inf\left\{ k \ge 1 :
+  \begin{array}{@{}l@{}}
+    \text{every homogeneous degree-}d\text{ }\NL\text{-}k\text{-}\mathrm{P}\\
+    \text{map } \Phi : M_n(\C)\to M_m(\C) \text{ is }\NL\text{-}\CP
+  \end{array}
+  \right\}.
+\end{equation}
+For $d=1$, Choi's theorem gives $K_{\NL}(n,m,1) = K_{\Lin}(n,m,1) = \min(n,m)$, so $K_{\NL}(n,1,1) = 1$. For $d \ge 2$, however, two fundamental questions arise---highlighted in operator-algebraic positivity theory \cite{AndoChoi1986,HiaiSano2012,BeltitaNeeb2012,BeltonGuillotKharePutinar2016} and recently sharpened in the context of Schur multipliers and quadratic maps \cite{MathOverflow211274,ErikssonSchur2026}:
+\begin{enumerate}[label=(\textbf{Q\arabic*}),leftmargin=*]
+  \item \textbf{Finiteness and the non-covariant gap:} Is $K_{\NL}(n,m,d) < \infty$ for all $n,m,d \ge 1$? Without $\U(n)$-covariance (for example, for Schur-multiplied polynomial maps $M \circ P(X)$), does there exist any separation between $\NL$-$\CP$ and linear complete positivity of $\Psi$ restricted to the tensor-power span $\mathcal{A}_{n,d} = \spanop\{X^{\otimes d}\}$?
+  \item \textbf{Asymptotic growth of $K_{\NL}(n,1,d)$:} Even for scalar-valued ($m=1$) $\U(n)$-invariant homogeneous polynomials, how fast does $K_{\NL}(n,1,d)$ grow with the matrix size $n$ and the degree $d$? In particular, can $K_{\NL}(n,1,d)$ break linear-in-$n$ thresholds such as $k = 2n$, grow unboundedly with $d$ in fixed dimension $n=2$, or grow exponentially in $n$?
+\end{enumerate}
+
+\subsection{Overview of main results}
+We resolve both (\textbf{Q1}) and (\textbf{Q2}) completely. Our approach fuses five domains: Schur--Weyl duality for polynomial representations \cite{FultonHarris1991,GoodmanWallach2009,BeltitaNeeb2012}, projective unitary $d$-designs from quantum information theory \cite{GrossAudenaertEisert2007,RoyScott2009}, the Heisenberg--Weyl unitary operator basis, Littlewood--Richardson box duality, and the spectral geometry of the algebraic Riemann curvature tensor space $\mathbb{S}_{(2,2)}(\C^R)$.
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Answer to (Q1) (Theorems~\ref{thm:universal-design} and \ref{thm:schur-quad}):} We show that $K_{\NL}(n,m,d)$ is \emph{always finite} and bounded above by the cardinality $k_{\mathrm{design}}(n,d)$ of any finite weighted projective unitary $d$-design in $\PSU(n)$, completely independent of the output dimension $m$ and requiring \emph{no} $\U(n)$-covariance. Moreover, $\NL$-$\CP$ is equivalent to linear complete positivity of $\Psi|_{\mathcal{A}_{n,d}}$ (zero non-covariant gap). Applying this to non-covariant Schur-multiplied quadratic maps $M \circ (\alpha(\Tr X)X + \beta X^2)$ uncovers a striking phenomenon: for $\alpha+\beta=0$ (i.e.\ $M \circ ((\Tr X)X - X^2)$), complete positivity requires only that all $(n-1)\times(n-1)$ principal submatrices of $M$ be PSD, so \emph{strictly indefinite} Schur multipliers generate $\NL$-$\CP$ maps for every $n \ge 3$.
+  \item \textbf{Answer to (Q2) (Theorems~\ref{thm:adjoint-det}, \ref{thm:box-duality}, and \ref{thm:curvature}):} We introduce a unified spectral invariant $M_{\mu,r}(R)$ of the rank-$1$ Littlewood--Richardson projector $\Pi_{(r^n)} : \mathbb{S}_\mu(\C^R)\otimes\mathbb{S}_{\mu^\vee}(\C^R) \to \mathbb{S}_{(r^n)}(\C^R)$ that yields a master $k$-positivity inequality valid across all Gram ranks $R \ge 1$. Evaluating $M_{\mu,r}(R)$ in three regimes yields:
+  \begin{enumerate}[label=(\alph*),nosep]
+    \item \emph{Exact $n^2$ law at degree $d=n$:} $M_{(1),1}(R) \equiv n^{-1/2}$ is constant in $R$, yielding the exact threshold $c_*(n,k) = \max\!\big(0, \frac{n^2-k}{k}\big)$ for $s_{(2,1^{n-2})}-c\det$, saturated by the Heisenberg--Weyl basis at every $k \le n^2$ ($K_{\NL}(n,1,n) \ge n^2$).
+    \item \emph{Universal polynomial and exponential explosion:} The universal bound $M_{\mu,r}(R) \le 1$ proves $K_{\NL}(n,1,rn) \ge \max_{\mu \subseteq (r^n)} d_\mu(n) \ge \binom{n+r-1}{r}$, giving $\Omega_n(d^{n-1})$ growth in fixed dimension $n$ and exponential growth $K_{\NL}(n,1,n^2) \ge \binom{2n-1}{n} \ge \frac{4^{n-1}}{n}$.
+    \item \emph{Sharp algebraic curvature norm at $n=2, d=4$:} For $\mu=(2), r=2$, we prove the exact closed-form identity $M_{(2),2}(R) = \sqrt{\frac{2(R-1)}{3R}} < \sqrt{\frac{2}{3}}$, showing $K_{\NL}(2,1,4) \ge 5 > 2n$ while $A_4$ attains $c_*(12)=0$.
+  \end{enumerate}
+\end{itemize}
+
+Table~\ref{tab:summary} and Figure~\ref{fig:hierarchy} summarize the quantitative bounds established in this paper.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of exact bounds on the nonlinear $k$-positivity threshold $K_{\NL}(n,m,d)$ proved in this work.}\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime $(n, m, d)$ & Bound on $K_{\NL}(n,m,d)$ & Mechanism / Witness & Ref. \\
+\midrule
+Linear $(n,m,1)$ & $= \min(n,m)$ ($=1$ if $m=1$) & Choi's theorem & \cite{Choi1975} \\
+General $(n,m,d)$ & $\le k_{\mathrm{design}}(n,d)$ (indep.\ of $m$) & Projective $d$-design in $\PSU(n)$ & Thm.~\ref{thm:universal-design} \\
+$n=2$, $m \ge 1$, $d=2$ & $4 \le K_{\NL}(2,1,2) \le K_{\NL}(2,m,2) \le 12$ & HW $\mathcal{W}_2$ (LB); $A_4 \subset \PSU(2)$ (UB) & Thms.~\ref{thm:universal-design}, \ref{thm:adjoint-det} \\
+$n=2$, $m \ge 1$, $d=3$ & $\le 24$ & Chiral octahedral $S_4 \subset \PSU(2)$ & Thm.~\ref{thm:universal-design} \\
+$n=2$, $m \ge 1$, $d=4$ & $5 \le K_{\NL}(2,1,4) \le K_{\NL}(2,m,4) \le 60$ & Curvature $\mathbb{S}_{(2,2)}$ (LB); $A_5$ (UB) & Thms.~\ref{thm:universal-design}, \ref{thm:curvature} \\
+$n=2$, $m \ge 1$, $d=5$ & $\le 60$ & Chiral icosahedral $A_5 \subset \PSU(2)$ & Thm.~\ref{thm:universal-design} \\
+$n \ge 2$, $m=1$, $d=n$ & $\ge n^2$ (exact $c_*(n,k) = \frac{n^2-k}{k}$) & $s_{(2,1^{n-2})} - c\det$ + HW $\mathcal{W}_n$ & Thm.~\ref{thm:adjoint-det} \\
+$n \ge 2$, $m=1$, $d=rn$ & $\ge \max_{\mu \subseteq (r^n)} d_\mu(n) \ge \binom{n+r-1}{r}$ & Box-duality $s_\mu s_{\mu^\vee} - (c+1)\det^r$ & Thm.~\ref{thm:box-duality} \\
+$n=2$, $m=1$, $d=2r$ & $\ge r + 1$ (unbounded in $d$) & $s_{(r)}^2 - (c+1)\det^r$ & Cor.~\ref{cor:exp-growth} \\
+$n \ge 2$, $m=1$, $d=n^2$ & $\ge \binom{2n-1}{n} \ge \frac{4^{n-1}}{n}$ & Diagonal box $\mu=(n) \subseteq (n^n)$ & Cor.~\ref{cor:exp-growth} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.90, every node/.style={font=\small}]
+  % Axes
+  \draw[-{Stealth[length=6pt]}, thick] (0,0) -- (11.2,0) node[below] {$n$};
+  \draw[-{Stealth[length=6pt]}, thick] (0,0) -- (0,5.2) node[above] {$\log_2 K_{\NL}(n,1,d)$};
+
+  % Grid ticks (y = 0.5 * log2 K)
+  \foreach \x/\lab in {1.4/2, 3.2/3, 5.0/4, 6.8/5, 8.6/6, 10.4/7} {
+    \draw (\x, 0.08) -- (\x, -0.08) node[below] {\lab};
+  }
+  \foreach \y/\lab in {0.5/1, 1.5/3, 2.5/5, 3.5/7, 4.5/9} {
+    \draw (0.08, \y) -- (-0.08, \y) node[left] {\lab};
+  }
+
+  % Linear Choi d=1: K=1 -> log2 = 0
+  \draw[thick, gray, dashed] (1.4,0) -- (10.4,0);
+  \node[gray, right] at (10.5, 0.35) {$d=1$: $K_{\Lin}=1$};
+
+  % Reference line 2n
+  \draw[thick, teal!70!black, dotted]
+    (1.4, 1.00) -- (3.2, 1.292) -- (5.0, 1.50) -- (6.8, 1.661) -- (8.6, 1.792) -- (10.4, 1.904);
+  \node[teal!70!black, right] at (10.5, 1.90) {$k = 2n$ reference};
+
+  % Adjoint-Det d=n: K >= n^2
+  \draw[very thick, blue!75!black]
+    (1.4, 1.00) -- (3.2, 1.585) -- (5.0, 2.00) -- (6.8, 2.322) -- (8.6, 2.585) -- (10.4, 2.807);
+  \foreach \p in {(1.4,1.00),(3.2,1.585),(5.0,2.00),(6.8,2.322),(8.6,2.585),(10.4,2.807)} {
+    \fill[blue!75!black] \p circle (2.2pt);
+  }
+  \node[blue!75!black, right] at (10.5, 2.81) {$d=n$: $\ge n^2$ (Thm.~\ref{thm:adjoint-det})};
+
+  % Exponential Box-Duality d=n^2: K >= binom(2n-1,n)
+  % n=2: 3 (log2=1.585 -> y=0.79), n=3: 10 (3.32 -> 1.66), n=4: 35 (5.13 -> 2.565),
+  % n=5: 126 (6.98 -> 3.49), n=6: 462 (8.85 -> 4.425), n=7: 1716 (10.74 -> clipped)
+  \draw[very thick, red!75!black]
+    (1.4, 0.792) -- (3.2, 1.661) -- (5.0, 2.565) -- (6.8, 3.489) -- (8.6, 4.426) -- (9.7, 5.00);
+  \foreach \p in {(1.4,0.792),(3.2,1.661),(5.0,2.565),(6.8,3.489),(8.6,4.426)} {
+    \fill[red!75!black] \p circle (2.2pt);
+  }
+  \node[red!75!black, left] at (8.45, 4.58) {$d=n^2$: $\ge \binom{2n-1}{n} \ge 4^{n-1}/n$ (Thm.~\ref{thm:box-duality})};
+\end{tikzpicture}
+\caption{Separation of scalar nonlinear $k$-positivity thresholds $K_{\NL}(n,1,d)$ (vertical axis ticks show $\log_2 K$). Linear Choi theory collapses to $K_{\Lin}(n,1,1)=1$; degree-$n$ adjoint--determinant maps require $K_{\NL}(n,1,n) \ge n^2$ (breaking $k=2n$ for all $n \ge 3$); and diagonal degree-$n^2$ box-duality polynomials explode exponentially as $\binom{2n-1}{n} \ge 4^{n-1}/n$.}\label{fig:hierarchy}
+\end{figure}
+
+\section{Universal Non-Covariant Equivalence, Projective Unitary \texorpdfstring{$d$}{d}-Designs, and Schur Multipliers}\label{sec:universal}
+
+Let $n,m,d \ge 1$ be integers, and let $S_d$ act on $(\C^n)^{\otimes d}$ by permuting tensor factors. By Schur--Weyl duality \cite{FultonHarris1991,GoodmanWallach2009}, as a $(\U(n) \times S_d)$-bimodule,
+\begin{equation}\label{eq:schur-weyl}
+  (\C^n)^{\otimes d} \;\cong\; \bigoplus_{\substack{\lambda \vdash d \\ \ell(\lambda) \le n}} \mathbb{S}_\lambda(\C^n) \otimes V_\lambda,
+\end{equation}
+where $\mathbb{S}_\lambda(\C^n)$ is the irreducible polynomial representation $\rho_\lambda$ of $\U(n)$ of dimension $d_\lambda(n) = \dim \mathbb{S}_\lambda(\C^n)$ (given by the hook-content formula) and $V_\lambda$ is the irreducible Specht module of $S_d$. Let
+\[
+  \mathcal{A}_{n,d} := \End_{S_d}\!\big((\C^n)^{\otimes d}\big) \;\cong\; \bigoplus_{\substack{\lambda \vdash d \\ \ell(\lambda) \le n}} \End\big(\mathbb{S}_\lambda(\C^n)\big) \otimes I_{V_\lambda} \;\cong\; \bigoplus_{\substack{\lambda \vdash d \\ \ell(\lambda) \le n}} M_{d_\lambda(n)}(\C).
+\]
+For any $X \in M_n(\C)$, the tensor power $X^{\otimes d}$ commutes with $S_d$ and corresponds under this isomorphism to $\bigoplus_\lambda \rho_\lambda(X)$.
+
+\begin{lemma}[Span of tensor powers and canonical linearization]\label{lem:span}
+For every $n,d \ge 1$, $\spanop_{\C}\{X^{\otimes d} : X \in M_n(\C)\} = \spanop_{\C}\{U^{\otimes d} : U \in \U(n)\} = \mathcal{A}_{n,d}$. Consequently, every homogeneous degree-$d$ polynomial map $\Phi : M_n(\C) \to M_m(\C)$ determines a \emph{unique} linear map $\Psi : \mathcal{A}_{n,d} \to M_m(\C)$ such that $\Phi(X) = \Psi(X^{\otimes d})$ for all $X \in M_n(\C)$, with block decomposition $\Psi = \bigoplus_{\lambda \vdash d,\, \ell(\lambda) \le n} \Psi_\lambda$, $\Psi_\lambda : M_{d_\lambda(n)}(\C) \to M_m(\C)$, and Choi blocks
+\[
+  C_\Psi^{(\lambda)} := \sum_{a,b=1}^{d_\lambda(n)} E_{ab}^{(\lambda)} \otimes \Psi_\lambda\!\big(E_{ab}^{(\lambda)}\big) \;\in\; M_{d_\lambda(n)}(M_m(\C)).
+\]
+\end{lemma}
+
+\begin{proof}
+Because $\U(n)$ is Zariski-dense in $M_n(\C)$ (the Lie algebra $\mathfrak{u}(n)$ spans $M_n(\C)$ over $\C$) and $X \mapsto X^{\otimes d}$ is polynomial, $\spanop_{\C}\{X^{\otimes d} : X \in M_n(\C)\} = \spanop_{\C}\{U^{\otimes d} : U \in \U(n)\}$. The latter is a finite-dimensional unital $*$-subalgebra of $\End((\C^n)^{\otimes d})$ whose commutant is $\C[S_d]$ by Schur--Weyl duality; by von Neumann's bicommutant theorem, it equals $\End_{S_d}((\C^n)^{\otimes d}) = \mathcal{A}_{n,d}$. Uniqueness of $\Psi$ on $\mathcal{A}_{n,d}$ and its block decomposition follow from semisimplicity of $\mathcal{A}_{n,d}$.
+\end{proof}
+
+\begin{definition}[Weighted projective unitary $d$-design]\label{def:design}
+A finite weighted ensemble $\mathcal{D} = \{(w_r, [U_r])\}_{r=1}^k$ with $w_r > 0$, $\sum_{r=1}^k w_r = 1$, and $U_r \in \SU(n)$ is a \emph{weighted projective unitary $d$-design} in $\PSU(n) = \U(n)/\U(1)$ if for all $\lambda, \mu \vdash d$ with $\ell(\lambda), \ell(\mu) \le n$ and all matrix indices $a,b \in \{1,\dots,d_\lambda(n)\}$, $c,e \in \{1,\dots,d_\mu(n)\}$,
+\begin{equation}\label{eq:design-orth}
+  \sum_{r=1}^k w_r\, \rho_\lambda(U_r)_{a,b}\, \overline{\rho_\mu(U_r)_{c,e}} \;=\; \int_{\U(n)} \rho_\lambda(U)_{a,b}\, \overline{\rho_\mu(U)_{c,e}}\, dU \;=\; \frac{\delta_{\lambda,\mu}\,\delta_{a,c}\,\delta_{b,e}}{d_\lambda(n)}.
+\end{equation}
+Let $k_{\mathrm{design}}(n,d)$ denote the minimum cardinality $k$ of a weighted projective unitary $d$-design in $\PSU(n)$.
+\end{definition}
+
+Note that the right-hand side of \eqref{eq:design-orth} is well-defined on $\PSU(n)$ for two structural reasons:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For every $\lambda,\mu \vdash d$ with $\ell(\lambda),\ell(\mu) \le n$, the restrictions $\rho_\lambda|_{\SU(n)}$ and $\rho_\mu|_{\SU(n)}$ are isomorphic if and only if $\lambda_i - \mu_i = c$ is constant for $i=1,\dots,n$; summing over $i$ yields $0 = d - d = nc$, so $c = 0$ and $\lambda = \mu$. Thus $\{\rho_\lambda|_{\SU(n)}\}$ are pairwise non-isomorphic irreducible representations of $\SU(n)$.
+  \item Every central element $e^{i\phi} I_n \in \U(n)$ acts on $\rho_\lambda$ as $e^{id\phi}$ independently of $\lambda \vdash d$, so $\rho_\lambda(e^{i\phi} U) \otimes \overline{\rho_\mu(e^{i\phi} U)} = \rho_\lambda(U) \otimes \overline{\rho_\mu(U)}$. Hence the entire representation $\bigoplus_{\lambda,\mu \vdash d} \rho_\lambda \otimes \overline{\rho_\mu}$ descends faithfully to $\PSU(n)$.
+\end{enumerate}
+By the existence of finite cubature rules on compact connected manifolds \cite{SeymourZaslavsky1984} (and explicit unitary $d$-design constructions \cite{GrossAudenaertEisert2007,RoyScott2009}), $k_{\mathrm{design}}(n,d) < \infty$ for all $n,d \ge 1$.
+
+\begin{theorem}[Universal Non-Covariant Nonlinear Choi--Jamio\l{}kowski Equivalence]\label{thm:universal-design}
+Let $n,m,d \ge 1$, let $\Phi : M_n(\C) \to M_m(\C)$ be \emph{any} homogeneous degree-$d$ polynomial map (with no $\U(n)$-covariance assumption), and let $\Psi : \mathcal{A}_{n,d} \to M_m(\C)$ be its unique linearization from Lemma~\ref{lem:span}. The following five statements are equivalent:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item $\Phi$ is $\NL$-$\CP$;
+  \item $\Phi$ is $\NL$-$k$-$\mathrm{P}$ for $k = k_{\mathrm{design}}(n,d)$;
+  \item $C_\Psi^{(\lambda)} \ge 0$ for every partition $\lambda \vdash d$ with $\ell(\lambda) \le n$;
+  \item $\Psi : \mathcal{A}_{n,d} \to M_m(\C)$ is linearly completely positive;
+  \item $\Phi(X) = \widetilde{\Psi}(X^{\otimes d})$ for some linearly completely positive map $\widetilde{\Psi} : M_n(\C)^{\otimes d} \to M_m(\C)$.
+\end{enumerate}
+In particular, $K_{\NL}(n,m,d) \le k_{\mathrm{design}}(n,d)$ independently of $m$, and there is \emph{zero gap} between $\NL$-$\CP$ and linear complete positivity on $\mathcal{A}_{n,d}$. Moreover, for $n = 2$ and every output dimension $m \ge 1$, the chiral polyhedral subgroups $A_4, S_4, A_5 \subset \SO(3) \cong \PSU(2)$ establish the explicit uniform upper bounds
+\begin{equation}\label{eq:polyhedral-ubs}
+  K_{\NL}(2,m,2) \le 12, \qquad K_{\NL}(2,m,3) \le 24, \qquad K_{\NL}(2,m,4) \le K_{\NL}(2,m,5) \le 60.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$(1) \Rightarrow (2)$ is immediate from Definition~\ref{def:nl-kp}.
+
+$(2) \Rightarrow (3)$: Let $\mathcal{D} = \{(w_r, [U_r])\}_{r=1}^k$ be a weighted projective unitary $d$-design in $\PSU(n)$ of cardinality $k = k_{\mathrm{design}}(n,d)$ with $U_r \in \SU(n)$. Consider the $k \times k$ block Gram matrix $X = [X_{rs}]_{r,s=1}^k \in M_k(M_n(\C))$ defined by $X_{rs} := U_r^* U_s$. Writing $\mathbf{U} = [U_1,\dots,U_k] \in M_{n \times kn}(\C)$, we have $X = \mathbf{U}^*\mathbf{U} \ge 0$. Fix any $\lambda \vdash d$ with $\ell(\lambda) \le n$ and arbitrary vectors $\mathbf{y}_1,\dots,\mathbf{y}_{d_\lambda(n)} \in \C^m$, forming $\mathbf{y} = (\mathbf{y}_a)_{a=1}^{d_\lambda(n)} \in \C^{d_\lambda(n)} \otimes \C^m$. Define test vectors $v_1,\dots,v_k \in \C^m$ by
+\[
+  v_r := w_r \sum_{a=1}^{d_\lambda(n)} \overline{\rho_\lambda(U_r)_{1,a}}\, \mathbf{y}_a \qquad (r = 1,\dots,k).
+\]
+Using $\Phi(U_r^* U_s) = \sum_\mu \sum_{p,q=1}^{d_\mu(n)} \rho_\mu(U_r^* U_s)_{p,q}\, \Psi_\mu(E_{pq}^{(\mu)})$ and $\rho_\mu(U_r^* U_s)_{p,q} = \sum_{l=1}^{d_\mu(n)} \overline{\rho_\mu(U_r)_{l,p}}\, \rho_\mu(U_s)_{l,q}$, with inner products linear in the second argument, we evaluate:
+\begin{align*}
+  \sum_{r,s=1}^k \langle v_r, \Phi(X_{rs}) v_s \rangle
+  &= \sum_{\mu} \sum_{p,q,l=1}^{d_\mu(n)} \sum_{a,b=1}^{d_\lambda(n)}
+     \Bigg(\sum_{r=1}^k w_r\, \rho_\lambda(U_r)_{1,a}\, \overline{\rho_\mu(U_r)_{l,p}}\Bigg) \\
+  &\qquad\qquad\qquad\quad\times
+     \Bigg(\sum_{s=1}^k w_s\, \overline{\rho_\lambda(U_s)_{1,b}}\, \rho_\mu(U_s)_{l,q}\Bigg)
+     \langle \mathbf{y}_a, \Psi_\mu(E_{pq}^{(\mu)}) \mathbf{y}_b \rangle.
+\end{align*}
+Applying \eqref{eq:design-orth} to both parenthesized sums collapses the sum over $\mu,l,p,q$ identically to $\mu = \lambda$, $l = 1$, $p = a$, $q = b$, yielding
+\begin{equation}\label{eq:pw-isolation}
+  \sum_{r,s=1}^k \langle v_r, \Phi(X_{rs}) v_s \rangle \;=\; \frac{1}{d_\lambda(n)^2} \sum_{a,b=1}^{d_\lambda(n)} \langle \mathbf{y}_a, \Psi_\lambda(E_{ab}^{(\lambda)}) \mathbf{y}_b \rangle \;=\; \frac{1}{d_\lambda(n)^2}\, \big\langle \mathbf{y},\, C_\Psi^{(\lambda)} \mathbf{y} \big\rangle.
+\end{equation}
+Since $\Phi$ is $\NL$-$k$-$\mathrm{P}$ and $X \ge 0$, the left-hand side of \eqref{eq:pw-isolation} is non-negative for all $\mathbf{y}$, hence $C_\Psi^{(\lambda)} \ge 0$.
+
+$(3) \Leftrightarrow (4)$ is Choi's theorem \cite{Choi1975} applied to each simple summand $M_{d_\lambda(n)}(\C)$ of $\mathcal{A}_{n,d}$.
+
+$(4) \Rightarrow (5)$: Define the $S_d$-twirling conditional expectation $E : M_n(\C)^{\otimes d} \to \mathcal{A}_{n,d}$ by $E(T) := \frac{1}{d!}\sum_{\pi \in S_d} P_\pi T P_\pi^*$, where $P_\pi$ permutes tensor factors. Then $E$ is linearly $\CP$ and fixes $\mathcal{A}_{n,d}$ pointwise, so $\widetilde{\Psi} := \Psi \circ E$ is linearly $\CP$ on $M_n(\C)^{\otimes d}$ and satisfies $\widetilde{\Psi}(X^{\otimes d}) = \Psi(X^{\otimes d}) = \Phi(X)$.
+
+$(5) \Rightarrow (1)$: Given any $k \ge 1$ and any PSD block matrix $X = [X_{ij}]_{i,j=1}^k \ge 0$, write its Gram factorization $X_{ij} = A_i^* A_j$ with $A_i \in M_{R \times n}(\C)$. Then $X_{ij}^{\otimes d} = (A_i^{\otimes d})^* (A_j^{\otimes d})$, so $[X_{ij}^{\otimes d}]_{i,j=1}^k \in M_k(M_n(\C)^{\otimes d})_+$. Since $\widetilde{\Psi}$ is linearly $\CP$, $\Phi^{(k)}(X) = (\mathrm{id}_k \otimes \widetilde{\Psi})([X_{ij}^{\otimes d}]_{i,j=1}^k) \ge 0$.
+
+Finally, to prove \eqref{eq:polyhedral-ubs} for $n=2$, observe that for any $\lambda = (d-r, r), \mu = (d-s, s) \vdash d$, $\rho_\lambda|_{\SU(2)} \cong V_{(d-2r)/2}$ and $\rho_\mu|_{\SU(2)} \cong V_{(d-2s)/2}$, so the tensor product $\rho_\lambda \otimes \overline{\rho_\mu}$ decomposes over $\PSU(2) \cong \SO(3)$ into integer-spin irreps $V_j$ with $0 \le j \le d$. For any finite \emph{subgroup} $G \subset \SO(3)$, the group average $P_G^{(j)} = \frac{1}{|G|} \sum_{g \in G} \pi_j(g)$ is the orthogonal projector onto the $G$-invariant subspace $V_j^G$, so $P_G^{(j)} = 0 \iff \Tr(P_G^{(j)}) = \frac{1}{|G|} \sum_{g \in G} \chi_j(g) = 0$. Therefore $G \subset \SO(3)$ is an unweighted projective unitary $d$-design if and only if $\sum_{g \in G} \chi_j(g) = 0$ for every $1 \le j \le d$. Using the Chebyshev recurrence $\chi_0 = 1$, $\chi_1(\theta) = 1 + 2\cos\theta$, $\chi_{j+1}(\theta) = 2\cos\theta\,\chi_j(\theta) - \chi_{j-1}(\theta)$ across the conjugacy classes of $A_4$ (order $12$), $S_4$ (order $24$), and $A_5$ (order $60$):
+\begin{itemize}[nosep]
+  \item For $A_4$: $\frac{1}{12}\sum_{g\in A_4}\chi_j(g) = (1, 0, 0, 1)$ for $j=0,1,2,3$ (exact $2$-design, sharp failure at $d=3$);
+  \item For $S_4$: $\frac{1}{24}\sum_{g\in S_4}\chi_j(g) = (1, 0, 0, 0, 1)$ for $j=0,1,2,3,4$ (exact $3$-design, sharp failure at $d=4$);
+  \item For $A_5$: $\frac{1}{60}\sum_{g\in A_5}\chi_j(g) = (1, 0, 0, 0, 0, 0, 1)$ for $j=0,\dots,6$ (exact $5$-design, sharp failure at $d=6$).
+\end{itemize}
+All three exact character tables (and direct entrywise Peter--Weyl orthogonality on $A_4$ and $S_4$) are verified without floating-point arithmetic in Lean~4 and SymPy, yielding \eqref{eq:polyhedral-ubs}.
+\end{proof}
+
+\begin{remark}[Relation to Belti\c{t}\u{a}--Neeb \cite{BeltitaNeeb2012} and And\^o--Choi \cite{AndoChoi1986}]
+And\^o and Choi \cite{AndoChoi1986} decomposed general analytic $\NL$-$\CP$ maps into compressions of linear $\CP$ maps on infinite symmetric Fock spaces, and Belti\c{t}\u{a}--Neeb \cite{BeltitaNeeb2012} developed Schur--Weyl duality for polynomial representations of $C^*$-algebras. Theorem~\ref{thm:universal-design} sharpens this picture in the finite-dimensional homogeneous setting by proving that \emph{finitely many} block levels $k = k_{\mathrm{design}}(n,d)$---specifically, a single Gram test matrix built from a projective unitary $d$-design in $\PSU(n)$---already enforce complete positivity of every Choi block $C_\Psi^{(\lambda)}$ with zero cross-block leakage and zero non-covariant gap.
+\end{remark}
+
+\begin{corollary}[Scalar $\U(n)$-invariant polynomials and Schur positivity]\label{cor:schur-pos}
+Let $\Phi(X) = \sum_{\lambda \vdash d,\, \ell(\lambda) \le n} c_\lambda\, s_\lambda(X)$ be a $\U(n)$-invariant homogeneous degree-$d$ scalar polynomial on $M_n(\C)$, where $s_\lambda(X) = \Tr(\rho_\lambda(X))$ is the Schur polynomial. Then $\Phi$ is $\NL$-$\CP$ if and only if $c_\lambda \ge 0$ for every $\lambda \vdash d$ with $\ell(\lambda) \le n$.
+\end{corollary}
+
+\begin{proof}
+For $\Phi(X) = \sum_\lambda c_\lambda \Tr(\rho_\lambda(X))$, each linear block $\Psi_\lambda : M_{d_\lambda(n)}(\C) \to \C$ is $\Psi_\lambda(T) = c_\lambda \Tr(T)$, whose Choi matrix is $C_\Psi^{(\lambda)} = c_\lambda I_{d_\lambda(n)}$. By Theorem~\ref{thm:universal-design}, $\Phi$ is $\NL$-$\CP$ iff $c_\lambda I_{d_\lambda(n)} \ge 0$ for all $\lambda$, i.e.\ $c_\lambda \ge 0$ for all $\lambda$.
+\end{proof}
+
+\subsection{Complete classification of non-covariant Schur-multiplied quadratic maps}
+Motivated by the interplay between Schur multipliers and nonlinear complete positivity \cite{ErikssonSchur2026}, we apply Theorem~\ref{thm:universal-design} to non-covariant quadratic maps obtained by Hadamard-multiplying a $\U(n)$-covariant quadratic map by a fixed matrix $M \in M_n(\C)$. For Hadamard powers $\Phi_M(X) = M \circ X^{\circ d}$, testing $X = J_n$ ($k=1$) immediately gives $\NL$-$1$-$\mathrm{P} \iff M \ge 0 \iff \NL$-$\CP$ (by the Schur product theorem). For non-entrywise quadratic maps, the picture is far richer.
+
+\begin{theorem}[Non-covariant Schur-multiplied quadratic maps]\label{thm:schur-quad}
+Let $n \ge 2$, let $M \in M_n(\C)$ be Hermitian, and let $\alpha, \beta \in \R$. Define the homogeneous quadratic map $\Phi_{M,\alpha,\beta} : M_n(\C) \to M_n(\C)$ by
+\[
+  \Phi_{M,\alpha,\beta}(X) := M \circ \big(\alpha (\Tr X) X + \beta X^2\big).
+\]
+Then $\Phi_{M,\alpha,\beta}$ is $\NL$-$\CP$ if and only if both of the following hold:
+\begin{equation}\label{eq:schur-quad-cond}
+  (\alpha + \beta) M \ge 0 \qquad\text{and}\qquad (\alpha - \beta) M_{(-r,-r)} \ge 0 \quad \text{for every } r \in \{1,\dots,n\},
+\end{equation}
+where $M_{(-r,-r)} \in M_{n-1}(\C)$ denotes the principal submatrix obtained by deleting row $r$ and column $r$.
+
+In particular:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item If $\alpha + \beta > 0$ and $\alpha - \beta \ge 0$ (including $M \circ (\Tr X)X$ and $M \circ X^2$), then $\Phi_{M,\alpha,\beta}$ is $\NL$-$\CP \iff M \ge 0$.
+  \item If $\alpha + \beta = 0$ and $\alpha - \beta > 0$, i.e.\ $\Phi_M(X) = M \circ ((\Tr X)X - X^2)$ (up to positive scalar), then $\Phi_M$ is $\NL$-$\CP$ if and only if every $(n-1)\times(n-1)$ principal submatrix of $M$ is positive semidefinite. For every $n \ge 3$, there exist \emph{strictly indefinite} Hermitian matrices $M$ ($\lambda_{\min}(M) < 0$) for which $\Phi_M$ is $\NL$-$\CP$; explicitly, for $n=3$ and $M(t) = (1-t)I_3 + t J_3$ with $t = -\tfrac{3}{4}$, $\lambda_{\min}(M) = -\tfrac{1}{2} < 0$ yet $\Phi_M$ is $\NL$-$\CP$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $d=2$, $\mathcal{A}_{n,2} \cong \End(\Sym^2(\C^n)) \oplus \End(\bigwedge^2(\C^n))$. Identifying $\Sym^2(\C^n)$ and $\bigwedge^2(\C^n)$ with the spaces of symmetric and skew-symmetric $n \times n$ matrices equipped with the Frobenius inner product, let $\{S_a\}$ and $\{A_a\}$ be real orthonormal bases of $\Sym^2(\C^n)$ and $\bigwedge^2(\C^n)$. For any $T \in M_n(\C)^{\otimes 2}$, the quadratic map $\Phi_{M,\alpha,\beta}(X) = \Psi(X^{\otimes 2})$ acts entrywise as
+\[
+  \Psi(T)_{p,q} = M_{p,q} \sum_{r=1}^n \Big(\alpha\, T_{(p,r),(q,r)} + \beta\, T_{(p,r),(r,q)}\Big).
+\]
+When $T = |S_a\rangle\langle S_b| \in \End(\Sym^2(\C^n))$, symmetry $(S_b)_{r,q} = (S_b)_{q,r}$ collapses the two terms into $(\alpha+\beta)\sum_{r=1}^n (S_a)_{p,r}(S_b)_{q,r}$. Hence for any vector $w = (w_{a,p}) \in \Sym^2(\C^n) \otimes \C^n$, defining the symmetric matrix $W_p := \sum_a w_{a,p} S_a$ for each $p \in \{1,\dots,n\}$ and vectors $\mathbf{z}_r \in \C^n$ by $(\mathbf{z}_r)_p := (W_p)_{p,r}$, we obtain
+\[
+  \big\langle w,\, C_\Psi^{(\Sym^2)} w \big\rangle \;=\; (\alpha + \beta) \sum_{r=1}^n \mathbf{z}_r^* M \mathbf{z}_r.
+\]
+Conversely, given arbitrary vectors $\mathbf{z}_1,\dots,\mathbf{z}_n \in \C^n$, choosing $W_p := \sum_{r=1}^n (\mathbf{z}_r)_p \frac{E_{pr} + E_{rp}}{1 + \delta_{pr}} \in \Sym^2(\C^n)$ yields $(W_p)_{p,r} = (\mathbf{z}_r)_p$ for all $p,r$. Thus the map $w \mapsto (\mathbf{z}_1,\dots,\mathbf{z}_n)$ is surjective onto $(\C^n)^n$, and $C_\Psi^{(\Sym^2)} \ge 0 \iff (\alpha+\beta)M \ge 0$.
+
+Similarly, on $\bigwedge^2(\C^n)$, skew-symmetry $(A_b)_{r,q} = -(A_b)_{q,r}$ gives the factor $(\alpha-\beta)$: setting $W_p := \sum_a w_{a,p} A_a \in \bigwedge^2(\C^n)$ and $(\mathbf{z}_r)_p := (W_p)_{p,r}$ yields
+\[
+  \big\langle w,\, C_\Psi^{(\bigwedge^2)} w \big\rangle \;=\; (\alpha - \beta) \sum_{r=1}^n \mathbf{z}_r^* M \mathbf{z}_r.
+\]
+Because $W_p$ is skew-symmetric, $(\mathbf{z}_r)_r = (W_r)_{r,r} = 0$ identically; conversely, given any $\mathbf{z}_1,\dots,\mathbf{z}_n \in \C^n$ with $(\mathbf{z}_r)_r = 0$, choosing $W_p := \sum_{r \neq p} (\mathbf{z}_r)_p (E_{pr} - E_{rp}) \in \bigwedge^2(\C^n)$ achieves $(W_p)_{p,r} = (\mathbf{z}_r)_p$ for all $p \neq r$. Hence $C_\Psi^{(\bigwedge^2)} \ge 0 \iff (\alpha-\beta)M_{(-r,-r)} \ge 0$ for every $r \in \{1,\dots,n\}$. Theorem~\ref{thm:universal-design} concludes the proof of \eqref{eq:schur-quad-cond}.
+
+For (ii), when $n \ge 3$, consider $M(t) = (1-t)I_n + t J_n$ with $t \in \big[-\frac{1}{n-2}, -\frac{1}{n-1}\big)$: its minimum eigenvalue is $1 + (n-1)t < 0$, whereas every $(n-1)\times(n-1)$ principal submatrix has eigenvalues $1 - t > 0$ and $1 + (n-2)t \ge 0$. At $n=3, t=-\frac{3}{4}$, $\lambda_{\min}(M) = -\frac{1}{2} < 0$ while every $2\times 2$ principal submatrix has eigenvalues $\frac{1}{4}, \frac{7}{4} > 0$. (In the degenerate case $n=2$, $(\Tr X)X - X^2 = \det(X)I_2$ is diagonal, so only the diagonal entries $M_{11}, M_{22} \ge 0$ enter $\Phi_M$.)
+\end{proof}
+
+\section{A Master Spectral Invariant and the Exact All-\texorpdfstring{$n$}{n}, All-\texorpdfstring{$k$}{k} Adjoint--Determinant Law}\label{sec:adjoint}
+
+We now turn to (\textbf{Q2}): proving sharp lower bounds on $K_{\NL}(n,1,d)$ for scalar $\U(n)$-invariant homogeneous polynomials. The unifying mechanism behind Theorems~\ref{thm:adjoint-det}, \ref{thm:box-duality}, and \ref{thm:curvature} is a single Littlewood--Richardson spectral invariant.
+
+\subsection{The master box-duality inequality}
+Fix $n \ge 2$, $r \ge 1$, and a partition $\mu = (\mu_1,\dots,\mu_n)$ contained in the $n \times r$ rectangle $(r^n)$, i.e.\ $r \ge \mu_1 \ge \dots \ge \mu_n \ge 0$. Its \emph{box complement} is the partition $\mu^\vee := (r - \mu_n, \dots, r - \mu_1) \subseteq (r^n)$. By Littlewood--Richardson duality, $d_{\mu^\vee}(n) = d_\mu(n) =: D_\mu$, and in the tensor product of Weyl modules for any $R \ge n$, the rectangular module $\mathbb{S}_{(r^n)}(\C^R)$ occurs with multiplicity exactly $1$ inside $\mathbb{S}_\mu(\C^R) \otimes \mathbb{S}_{\mu^\vee}(\C^R)$:
+\[
+  s_\mu(X)\, s_{\mu^\vee}(X) \;=\; \det(X)^r + \sum_{\substack{\nu \vdash rn,\ \ell(\nu) \le n \\ \nu \neq (r^n)}} c_{\mu,\mu^\vee}^{\nu}\, s_\nu(X),
+\]
+where all Littlewood--Richardson coefficients $c_{\mu,\mu^\vee}^\nu$ are non-negative integers.
+
+Let $\Pi_{(r^n)}^{(R)} : \mathbb{S}_\mu(\C^R) \otimes \mathbb{S}_{\mu^\vee}(\C^R) \to \mathbb{S}_{(r^n)}(\C^R)$ denote the unique (up to unit phase) $\U(R)$-equivariant orthogonal projection (partial isometry with $(\Pi_{(r^n)}^{(R)})^*$ isometric). For any unit vector $\xi \in \mathbb{S}_{(r^n)}(\C^R)$, its image $\Psi_\xi := (\Pi_{(r^n)}^{(R)})^*(\xi) \in \mathbb{S}_\mu(\C^R) \otimes \mathbb{S}_{\mu^\vee}(\C^R)$ has Hilbert--Schmidt norm $\|\Psi_\xi\|_2 = 1$ and defines a linear operator $\Phi_\xi : \mathbb{S}_{\mu^\vee}(\C^R)^* \to \mathbb{S}_\mu(\C^R)$. Define the \emph{Littlewood--Richardson spectral constant}
+\begin{equation}\label{eq:LR-constant}
+  M_{\mu,r}(R) \;:=\; \sup_{\substack{\xi \in \mathbb{S}_{(r^n)}(\C^R) \\ \|\xi\|_2 = 1}} \|\Phi_\xi\|_{\op} \;=\; \sup_{\substack{u \in \mathbb{S}_\mu(\C^R),\ v \in \mathbb{S}_{\mu^\vee}(\C^R) \\ \|u\|_2 = \|v\|_2 = 1}} \big\|\Pi_{(r^n)}^{(R)}(u \otimes v)\big\|_2.
+\end{equation}
+Observe that $D_\mu^{-1/2} \le M_{\mu,r}(R) \le 1$ for all $R \ge n$: the upper bound holds because $\|\Phi_\xi\|_{\op} \le \|\Phi_\xi\|_{\HS} = 1$, while at $R = n$, $\Psi_\xi$ is the unique $\SU(n)$-invariant singlet $\omega_n = \frac{1}{\sqrt{D_\mu}}\sum_{a=1}^{D_\mu} u_a \otimes \widetilde{u}_a$ with all $D_\mu$ singular values equal to $D_\mu^{-1/2}$, giving $M_{\mu,r}(n) = D_\mu^{-1/2}$.
+
+\begin{proposition}[Master Box-Duality $k$-Positivity Inequality]\label{prop:master}
+Let $n \ge 2$, $r \ge 1$, $\mu \subseteq (r^n)$, and $k \ge 1$. For every PSD block matrix $X = [X_{ij}]_{i,j=1}^k \in M_k(M_n(\C))_+$ of Gram rank $R = \rank(X) \ge n$ and every vector $v = (v_1,\dots,v_k) \in \C^k$,
+\begin{equation}\label{eq:master-ineq}
+  \sum_{i,j=1}^k \bar{v}_i v_j\, s_\mu(X_{ij})\, s_{\mu^\vee}(X_{ij}) \;\ge\; \frac{D_\mu}{k\, M_{\mu,r}(R)^2} \sum_{i,j=1}^k \bar{v}_i v_j\, \det(X_{ij})^r.
+\end{equation}
+(If $R < n$, then $\det(X_{ij}) = 0$ for all $i,j$, and the left-hand side of \eqref{eq:master-ineq} is non-negative.) Consequently, letting $M_{\mu,r}^* := \sup_{R \ge n} M_{\mu,r}(R) \le 1$, the scalar degree-$rn$ polynomial
+\[
+  \Phi_{\mu,c}(X) \;:=\; s_\mu(X)\, s_{\mu^\vee}(X) - (c + 1)\det(X)^r \;=\; \sum_{\nu \neq (r^n)} c_{\mu,\mu^\vee}^\nu s_\nu(X) - c\det(X)^r
+\]
+is \emph{not} $\NL$-$\CP$ for any $c > 0$, yet is $\NL$-$k$-$\mathrm{P}$ for every $c \le \frac{D_\mu}{(M_{\mu,r}^*)^2 k} - 1$.
+\end{proposition}
+
+\begin{proof}
+Write the Gram factorization $X_{ij} = A_i^* A_j$ with $A_i \in \Hom(\C^n, \C^R)$. If $R < n$, every $X_{ij}$ is singular, so $\det(X_{ij}) = 0$ while $[s_\mu(X_{ij}) s_{\mu^\vee}(X_{ij})]$ is the Hadamard product of two PSD Gram matrices $[\langle \mathbb{S}_\mu(A_i), \mathbb{S}_\mu(A_j) \rangle_{\HS}]$ and $[\langle \mathbb{S}_{\mu^\vee}(A_i), \mathbb{S}_{\mu^\vee}(A_j) \rangle_{\HS}]$.
+
+Assume $R \ge n$. Let $\mathcal{H}_1 := \Hom(\mathbb{S}_\mu(\C^n), \mathbb{S}_\mu(\C^R))$ and $\mathcal{H}_2 := \Hom(\mathbb{S}_{\mu^\vee}(\C^n), \mathbb{S}_{\mu^\vee}(\C^R))$ with Hilbert--Schmidt inner products, and form the tensor
+\[
+  K \;:=\; \sum_{i=1}^k v_i\, \mathbb{S}_\mu(A_i) \otimes \mathbb{S}_{\mu^\vee}(A_i) \;\in\; \mathcal{H}_1 \otimes \mathcal{H}_2.
+\]
+Viewed as a $\C$-linear operator $K : \mathcal{H}_2^* \to \mathcal{H}_1$, $K$ has $\rank(K) \le k$ and squared Hilbert--Schmidt norm
+\[
+  \|K\|_{\HS}^2 \;=\; \sum_{i,j=1}^k \bar{v}_i v_j\, \Tr\!\big(\mathbb{S}_\mu(A_i^* A_j)\big)\Tr\!\big(\mathbb{S}_{\mu^\vee}(A_i^* A_j)\big) \;=\; \sum_{i,j=1}^k \bar{v}_i v_j\, s_\mu(X_{ij})\, s_{\mu^\vee}(X_{ij}).
+\]
+Fix a unit generator $e_{\det} \in \mathbb{S}_{(r^n)}(\C^n) \cong \C$, so that $\langle \mathbb{S}_{(r^n)}(A_i)e_{\det}, \mathbb{S}_{(r^n)}(A_j)e_{\det} \rangle = \det(A_i^* A_j)^r = \det(X_{ij})^r$ and therefore
+\[
+  \sum_{i,j=1}^k \bar{v}_i v_j\, \det(X_{ij})^r \;=\; \Big\|\sum_{i=1}^k v_i\, \mathbb{S}_{(r^n)}(A_i)e_{\det}\Big\|_2^2.
+\]
+If this norm is $0$, \eqref{eq:master-ineq} holds trivially; otherwise let $\xi \in \mathbb{S}_{(r^n)}(\C^R)$ be the unit vector parallel to $\sum_{i=1}^k v_i \mathbb{S}_{(r^n)}(A_i) e_{\det}$. By naturality of the Littlewood--Richardson projector under linear maps $A_i : \C^n \to \C^R$,
+\[
+  \mathbb{S}_{(r^n)}(A_i) e_{\det} \;=\; \Pi_{(r^n)}^{(R)} \circ \big(\mathbb{S}_\mu(A_i) \otimes \mathbb{S}_{\mu^\vee}(A_i)\big)\, \omega_n,
+\]
+where $\omega_n := (\Pi_{(r^n)}^{(n)})^*(e_{\det}) = \frac{1}{\sqrt{D_\mu}} \sum_{a=1}^{D_\mu} u_a \otimes \widetilde{u}_a \in \mathbb{S}_\mu(\C^n) \otimes \mathbb{S}_{\mu^\vee}(\C^n)$. Under the canonical identification $\mathcal{H}_1 \otimes \mathcal{H}_2 \cong \big(\mathbb{S}_\mu(\C^R)\otimes \mathbb{S}_{\mu^\vee}(\C^R)\big) \otimes \big(\mathbb{S}_\mu(\C^n)^* \otimes \mathbb{S}_{\mu^\vee}(\C^n)^*\big)$, form the tensor $U_\xi := \Psi_\xi \otimes \overline{\omega_n} \in \mathcal{H}_1 \otimes \mathcal{H}_2$. Viewed as a $\C$-linear operator $U_\xi : \mathcal{H}_2^* \to \mathcal{H}_1$, $U_\xi$ factors as the tensor product $U_\xi = \Phi_\xi \otimes \Omega_n$, where $\Omega_n : \mathbb{S}_{\mu^\vee}(\C^n) \to \mathbb{S}_\mu(\C^n)^*$ has all $D_\mu$ singular values equal to $D_\mu^{-1/2}$. Therefore, by multiplicativity of the operator norm under tensor products,
+\[
+  \|U_\xi\|_{\op} \;=\; \|\Phi_\xi\|_{\op}\,\|\Omega_n\|_{\op} \;=\; \frac{\|\Phi_\xi\|_{\op}}{\sqrt{D_\mu}} \;\le\; \frac{M_{\mu,r}(R)}{\sqrt{D_\mu}}.
+\]
+On the other hand,
+\begin{align*}
+  \langle U_\xi, K \rangle_{\HS}
+  &= \sum_{i=1}^k v_i\, \big\langle \Psi_\xi,\, (\mathbb{S}_\mu(A_i) \otimes \mathbb{S}_{\mu^\vee}(A_i))\omega_n \big\rangle \\
+  &= \sum_{i=1}^k v_i\, \big\langle \xi,\, \mathbb{S}_{(r^n)}(A_i)e_{\det} \big\rangle
+   = \Big\|\sum_{i=1}^k v_i\, \mathbb{S}_{(r^n)}(A_i)e_{\det}\Big\|_2.
+\end{align*}
+Since $\rank(K) \le k$, von Neumann's trace inequality and Cauchy--Schwarz on the singular values of $K$ give
+\[
+  \Big\|\sum_{i=1}^k v_i\, \mathbb{S}_{(r^n)}(A_i)e_{\det}\Big\|_2 \;=\; |\langle U_\xi, K \rangle_{\HS}| \;\le\; \|U_\xi\|_{\op}\,\|K\|_1 \;\le\; \frac{M_{\mu,r}(R)\sqrt{k}}{\sqrt{D_\mu}}\,\|K\|_{\HS}.
+\]
+Squaring both sides yields \eqref{eq:master-ineq}. Finally, $\Phi_{\mu,c}$ has coefficient $-c < 0$ on $s_{(r^n)} = \det^r$, so by Corollary~\ref{cor:schur-pos} it is never $\NL$-$\CP$ for $c > 0$.
+\end{proof}
+
+\subsection{The exact all-\texorpdfstring{$n$}{n}, all-\texorpdfstring{$k$}{k} adjoint--determinant law}
+Setting $r = 1$ and $\mu = (1)$ in Proposition~\ref{prop:master} gives $\mu^\vee = (1^{n-1})$, $D_{(1)} = n$, and the Pieri identity $s_{(1)}(X)s_{(1^{n-1})}(X) = \Tr(X)\Tr(\bigwedge^{n-1}X) = s_{(2,1^{n-2})}(X) + \det(X)$. Crucially, in the exterior-algebra regime $r=1$, the spectral constant $M_{(1),1}(R)$ is \emph{completely independent of $R$}.
+
+\begin{theorem}[Exact All-$n$, All-$k$ Adjoint--Determinant Law]\label{thm:adjoint-det}
+For every $n \ge 2$ and every $k \ge 1$, the scalar $\U(n)$-invariant degree-$n$ polynomial
+\[
+  \Phi_{n,c}(X) \;:=\; s_{(2,1^{n-2})}(X) - c\det(X) \;=\; \Tr(X)\Tr\!\left(\bigwedge^{n-1} X\right) - (c + 1)\det(X) \;:\; M_n(\C) \to \C
+\]
+satisfies the exact characterization
+\begin{equation}\label{eq:exact-n2-law}
+  \Phi_{n,c} \text{ is } \NL\text{-}k\text{-}\mathrm{P} \quad\Longleftrightarrow\quad c \;\le\; \max\!\left(0,\; \frac{n^2 - k}{k}\right).
+\end{equation}
+In particular, $\Phi_{n, 1/(n^2-1)}$ is $\NL$-$(n^2-1)$-$\mathrm{P}$ yet not $\NL$-$\CP$, proving
+\[
+  K_{\NL}(n, 1, n) \;\ge\; n^2 \qquad \text{for every } n \ge 2,
+\]
+which strictly exceeds the quadratic threshold $2n$ for every $n \ge 3$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Exact $R$-independence of $M_{(1),1}(R)$.} For $\mu=(1)$ and $\mu^\vee=(1^{n-1})$, the orthogonal projector $\Pi_{(1^n)}^{(R)} : \C^R \otimes \bigwedge^{n-1}(\C^R) \to \bigwedge^n(\C^R)$ is given on pure tensors by $\Pi_{(1^n)}^{(R)}(u \otimes z) = \frac{1}{\sqrt{n}}\, u \wedge z$. Indeed, on the standard orthonormal bases $\{e_i\}$ of $\C^R$ and $\{e_J : |J|=n-1\}$ of $\bigwedge^{n-1}(\C^R)$, each basis vector $e_I \in \bigwedge^n(\C^R)$ ($|I|=n$) arises from exactly $n$ orthogonal pairs $(e_i, e_{I \setminus \{i\}})$ with signs $\pm 1$, so $(\Pi_{(1^n)}^{(R)})^*(e_I) = \frac{1}{\sqrt{n}}\sum_{a=1}^n (-1)^{a-1} e_{i_a} \otimes e_{I \setminus \{i_a\}}$ is isometric.
+
+Now let $u \in \C^R$ and $z \in \bigwedge^{n-1}(\C^R)$ be unit vectors. By $\U(R)$-invariance we may rotate so that $u = e_1$. Decomposing $z = e_1 \wedge z' + z''$ orthogonally with $z'' \in \bigwedge^{n-1}(e_1^\perp)$, we have $\|z'\|_2^2 + \|z''\|_2^2 = \|z\|_2^2 = 1$ and $u \wedge z = e_1 \wedge z''$, whence
+\[
+  \big\|\Pi_{(1^n)}^{(R)}(u \otimes z)\big\|_2 \;=\; \frac{1}{\sqrt{n}}\|e_1 \wedge z''\|_2 \;=\; \frac{1}{\sqrt{n}}\|z''\|_2 \;\le\; \frac{1}{\sqrt{n}}.
+\]
+Thus $M_{(1),1}(R) = \frac{1}{\sqrt{n}}$ for \emph{every} $R \ge n$. Substituting $D_{(1)} = n$ and $M_{(1),1}^* = n^{-1/2}$ into Proposition~\ref{prop:master} proves that $\Phi_{n,c}$ is $\NL$-$k$-$\mathrm{P}$ whenever $c \le \frac{n}{(1/n)k} - 1 = \frac{n^2 - k}{k}$ (and for $c \le 0$, $\Phi_{n,c}$ is $\NL$-$\CP$ by Corollary~\ref{cor:schur-pos}).
+
+\emph{Step 2: Exact saturation at every $k \le n^2$ via Heisenberg--Weyl.} Let $\omega = e^{2\pi i/n}$ and define the cyclic shift and clock unitaries $X_n e_j = e_{j+1 \bmod n}$ and $Z_n e_j = \omega^j e_j$ in $\U(n)$. Since $\det(X_n) = \det(Z_n) = (-1)^{n-1}$, setting $\eta = 1$ for odd $n$ and $\eta = e^{i\pi/n}$ for even $n$ yields $\SU(n)$ matrices $U_{a,b} := (\eta X_n)^a (\eta Z_n)^b$ for $0 \le a,b \le n-1$. This $n^2$-element Heisenberg--Weyl basis $\mathcal{W}_n \subset \SU(n)$ satisfies $\det(U_i^* U_j) = 1$ and the exact Hilbert--Schmidt orthogonality relation $\Tr(U_i^* U_j) = n\,\delta_{i,j}$ for all $i,j \in \{1,\dots,n^2\}$. Because $W = U_i^* U_j \in \SU(n)$ satisfies $\Tr(\bigwedge^{n-1} W) = \Tr(W^{-1}) = \overline{\Tr(W)}$, we obtain identically
+\[
+  \Tr(U_i^* U_j)\Tr\!\left(\bigwedge^{n-1}(U_i^* U_j)\right) \;=\; |\Tr(U_i^* U_j)|^2 \;=\; n^2\,\delta_{i,j}.
+\]
+Choosing any $k \le n^2$ distinct elements $U_1,\dots,U_k \in \mathcal{W}_n$ and forming the PSD Gram matrix $X_{ij} = U_i^* U_j$, we get
+\[
+  \Phi_{n,c}^{(k)}(X) \;=\; n^2 I_k - (c + 1) J_k,
+\]
+whose eigenvalues are $n^2$ (multiplicity $k-1$) and $n^2 - (c+1)k$ (on the all-ones vector $\mathbf{1}_k$). Hence $\Phi_{n,c}^{(k)}(X) \ge 0 \iff n^2 - (c+1)k \ge 0 \iff c \le \frac{n^2-k}{k}$. For $k \ge n^2$, including all $n^2$ elements of $\mathcal{W}_n$ forces $c \le 0$, completing the proof of \eqref{eq:exact-n2-law}.
+\end{proof}
+
+\section{Universal Box-Duality Polynomials and Exponential Explosion of \texorpdfstring{$K_{\NL}(n,1,d)$}{K\_NL(n,1,d)}}\label{sec:exponential}
+
+Combining Proposition~\ref{prop:master} with the trivial universal bound $M_{\mu,r}^* \le 1$ yields immediate, unconditional polynomial and exponential lower bounds on $K_{\NL}(n,1,d)$ for arbitrary degrees $d = rn$.
+
+\begin{theorem}[Universal Box-Duality Lower Bound]\label{thm:box-duality}
+For every $n \ge 2$, every $r \ge 1$, and every partition $\mu \subseteq (r^n)$ with Schur dimension $D_\mu = d_\mu(n)$, the scalar degree-$rn$ polynomial $\Phi_{\mu,c}(X) = s_\mu(X)s_{\mu^\vee}(X) - (c+1)\det(X)^r$ is $\NL$-$k$-$\mathrm{P}$ for all $c \le \frac{D_\mu - k}{k}$ yet not $\NL$-$\CP$ for any $c > 0$. Consequently,
+\begin{equation}\label{eq:box-lb}
+  K_{\NL}(n, 1, rn) \;\ge\; \max_{\mu \subseteq (r^n)} d_\mu(n) \;\ge\; d_{(r)}(n) \;=\; \binom{n + r - 1}{r}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $\|\Phi_\xi\|_{\op} \le \|\Phi_\xi\|_{\HS} = \|\xi\|_2 = 1$ for every $R \ge n$ and every unit $\xi \in \mathbb{S}_{(r^n)}(\C^R)$, we have $M_{\mu,r}^* \le 1$. Proposition~\ref{prop:master} therefore shows that $\Phi_{\mu,c}$ is $\NL$-$k$-$\mathrm{P}$ whenever $c \le \frac{D_\mu - k}{k}$. For any $\mu \subseteq (r^n)$ with $D_\mu \ge 2$, taking $k = D_\mu - 1$ and $c = \frac{1}{D_\mu - 1} > 0$ produces an $\NL$-$(D_\mu - 1)$-$\mathrm{P}$ homogeneous degree-$rn$ scalar polynomial that is not $\NL$-$\CP$; hence $K_{\NL}(n,1,rn) > D_\mu - 1$, i.e.\ $K_{\NL}(n,1,rn) \ge D_\mu$. Choosing $\mu = (r) \subseteq (r^n)$ gives $d_{(r)}(n) = \dim \Sym^r(\C^n) = \binom{n+r-1}{r}$.
+\end{proof}
+
+\begin{corollary}[Unbounded degree growth and exponential explosion in $n$]\label{cor:exp-growth}
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Fixed $n \ge 2$, growing degree $d = rn$:} $K_{\NL}(n, 1, rn) \ge \binom{n+r-1}{r} = \Omega_n(d^{n-1})$. In particular, even for $2 \times 2$ scalar polynomials, $K_{\NL}(2, 1, 2r) \ge r + 1$ grows unboundedly with the degree $d = 2r$.
+  \item \textbf{Diagonal degree $d = n^2$ ($r = n$):} For every $n \ge 2$,
+  \[
+    K_{\NL}(n, 1, n^2) \;\ge\; \binom{2n - 1}{n} \;\ge\; \frac{4^{n-1}}{n}.
+  \]
+  Explicitly, for $n = 2, 3, 4, 5, 6, 7, 8$, $K_{\NL}(n, 1, n^2) \ge 3, 10, 35, 126, 462, 1716, 6435$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part (i) is immediate from Theorem~\ref{thm:box-duality} with $\mu = (r)$ ($d_{(r)}(2) = r + 1$). For (ii), setting $r = n$ gives $K_{\NL}(n,1,n^2) \ge \binom{2n-1}{n}$. By the exact absorption recurrence $(n+1)\binom{2n+1}{n+1} = 2(2n+1)\binom{2n-1}{n} \ge 4n\binom{2n-1}{n}$ and induction from $n=1$ ($1 \cdot \binom{1}{1} = 1 = 4^0$), we obtain $n\binom{2n-1}{n} \ge 4^{n-1}$ for all $n \ge 1$ (formally proved in Lean~4 as \texttt{half\_central\_binom\_exponential\_lb}).
+\end{proof}
+
+\section{Exact Algebraic Riemann Curvature Operator Norm and \texorpdfstring{$K_{\NL}(2,1,4) \ge 5$}{K\_NL(2,1,4) >= 5}}\label{sec:curvature}
+
+A subtle phenomenon distinguishes $r \ge 2$ from the exterior regime $r = 1$: whereas $M_{(1),1}(R) \equiv n^{-1/2}$ is constant in $R$, for $r \ge 2$ the Littlewood--Richardson spectral constant $M_{\mu,r}(R)$ \emph{strictly increases with the Gram rank $R$}. We determine $M_{(2),2}(R)$ in exact closed form for all $R \ge 2$, connecting nonlinear $k$-positivity directly to the algebraic Riemann curvature tensor space $\mathbb{S}_{(2,2)}(\C^R) \subset \Sym^2(\C^R) \otimes \Sym^2(\C^R)$ (of dimension $\frac{R^2(R^2-1)}{12}$).
+
+\begin{theorem}[Exact Algebraic Riemann Curvature Norm and $n=2, d=4$ Threshold]\label{thm:curvature}
+For every integer $R \ge 2$, identify $\Sym^2(\C^R)$ with the space of complex symmetric $R \times R$ matrices equipped with the Frobenius inner product $\langle A, B \rangle = \Tr(A^* B)$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For all $A, B \in \Sym^2(\C^R)$, the orthogonal projection $\Pi_{(2,2)}^{(R)} : \Sym^2(\C^R) \otimes \Sym^2(\C^R) \to \mathbb{S}_{(2,2)}(\C^R)$ satisfies the exact identity
+  \begin{equation}\label{eq:curvature-identity}
+    \big\|\Pi_{(2,2)}^{(R)}(A \otimes B)\big\|_2^2 \;=\; \frac{1}{3}\Big(\|A\|_F^2 \|B\|_F^2 + |\Tr(A^* B)|^2 - 2\|A^* B\|_F^2\Big).
+  \end{equation}
+  \item Consequently, the Littlewood--Richardson spectral constant for $n=2, r=2, \mu=(2)$ equals
+  \begin{equation}\label{eq:curvature-norm}
+    M_{(2),2}(R) \;=\; \sqrt{\frac{2(R - 1)}{3R}} \;<\; \sqrt{\frac{2}{3}} \qquad (\text{for all } R \ge 2),
+  \end{equation}
+  attained identically at the isotropic curvature tensor $A = B = R^{-1/2} I_R$.
+  \item For the degree-$4$ scalar polynomial $\Phi_{(2),c}(X) := s_{(2)}(X)^2 - (c+1)\det(X)^2 = s_{(4)}(X) + s_{(3,1)}(X) - c\det(X)^2$ on $M_2(\C)$:
+  \begin{itemize}[nosep]
+    \item $\Phi_{(2),c}$ is $\NL$-$k$-$\mathrm{P}$ (for all Gram ranks $R \ge 1$) whenever $c \le \frac{9 - 2k}{2k}$ (and on rank-$2$ block matrices whenever $c \le \frac{9 - k}{k}$);
+    \item At $k = 4 = 2n$, $\Phi_{(2), 1/8}$ is $\NL$-$4$-$\mathrm{P}$ yet not $\NL$-$\CP$, proving $K_{\NL}(2, 1, 4) \ge 5 > 4 = 2n$;
+    \item On the $12$-element chiral tetrahedral group $A_4 \subset \PSU(2)$, the Gram matrix $[s_{(2)}(U_i^* U_j)^2 - \det(U_i^* U_j)^2]_{i,j=1}^{12}$ is positive semidefinite with kernel containing $\mathbf{1}_{12}$, proving exact saturation $c_*(12) = 0$ for $\Phi_{(2),c}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (i).} Under the $\GL_R$-module decomposition $\Sym^2(\C^R) \otimes \Sym^2(\C^R) = \Sym^4(\C^R) \oplus \mathbb{S}_{(3,1)}(\C^R) \oplus \mathbb{S}_{(2,2)}(\C^R)$, the swap symmetrizer $P_+(A \otimes B) = \frac{1}{2}(A \otimes B + B \otimes A)$ projects orthogonally onto $\Sym^4(\C^R) \oplus \mathbb{S}_{(2,2)}(\C^R)$ with kernel $\mathbb{S}_{(3,1)}(\C^R)$. Therefore
+\[
+  \big\|\Pi_{(2,2)}^{(R)}(A \otimes B)\big\|_2^2 \;=\; \|P_+(A \otimes B)\|_2^2 - \big\|\Pi_{\Sym^4}(A \otimes B)\big\|_2^2.
+\]
+Clearly $\|P_+(A \otimes B)\|_2^2 = \frac{1}{2}(\|A\|_F^2 \|B\|_F^2 + |\langle A, B \rangle|^2)$. For $\Pi_{\Sym^4}$, averaging over all $24$ permutations of $(i,j,k,l)$ collapses by symmetry $A_{ij}=A_{ji}, B_{kl}=B_{lk}$ to the three pairings of $\{1,2,3,4\}$:
+\[
+  \Pi_{\Sym^4}(A \otimes B)_{ijkl} = \frac{1}{6}\big(A_{ij}B_{kl} + B_{ij}A_{kl} + A_{ik}B_{jl} + B_{ik}A_{jl} + A_{il}B_{jk} + B_{il}A_{jk}\big).
+\]
+Computing $\|\Pi_{\Sym^4}(A \otimes B)\|_2^2 = \langle A \otimes B, \Pi_{\Sym^4}(A \otimes B) \rangle$ term by term:
+\begin{itemize}[nosep]
+  \item The first two terms yield $\frac{1}{6}\big(\|A\|_F^2 \|B\|_F^2 + |\Tr(A^* B)|^2\big)$.
+  \item The third and fifth terms are equal by $A=A^T, B=B^T$. Using $(A^* A)_{jk} = \sum_i \overline{A_{ij}} A_{ik}$ and $(B B^*)_{jk} = \sum_l B_{jl} \overline{B_{kl}}$, each equals
+  \begin{align*}
+    \sum_{i,j,k,l} \overline{A_{ij}} A_{ik}\, \overline{B_{kl}} B_{jl}
+    &= \sum_{j,k} (A^* A)_{jk}\, (B B^*)_{jk}
+     = \Tr\!\big((A^* A)(B B^*)^T\big)
+     = \Tr\!\big((A^* A)(B^* B)\big).
+  \end{align*}
+  Because $A = A^T$ and $B = B^T$, we have $(A^* A)^T = A A^*$ and $(B^* B)^T = B B^*$; taking the transpose inside the trace gives
+  \begin{align*}
+    \Tr\!\big((A^* A)(B^* B)\big)
+    &= \Tr\!\big((B^* B)^T (A^* A)^T\big)
+     = \Tr\!\big((B B^*)(A A^*)\big)
+     = \Tr(B^* A A^* B) = \|A^* B\|_F^2.
+  \end{align*}
+  \item The fourth and sixth terms are likewise equal; using $(A B^*)_{jk} = (A^T \bar{B})_{jk} = (B^* A)_{kj}$, each equals
+  \begin{align*}
+    \sum_{i,j,k,l} \overline{A_{ij}} B_{ik}\, \overline{B_{kl}} A_{jl}
+    &= \sum_{j,k} (A^* B)_{jk} (A B^*)_{jk}
+     = \sum_{j,k} (A^* B)_{jk} (B^* A)_{kj} \\
+    &= \Tr(A^* B B^* A) = \|A^* B\|_F^2.
+  \end{align*}
+\end{itemize}
+Summing all six terms gives $\|\Pi_{\Sym^4}(A \otimes B)\|_2^2 = \frac{1}{6}(\|A\|_F^2\|B\|_F^2 + |\Tr(A^* B)|^2 + 4\|A^* B\|_F^2)$. Subtracting from $\|P_+(A \otimes B)\|_2^2$ yields \eqref{eq:curvature-identity}.
+
+\emph{Proof of (ii).} Let $\|A\|_F = \|B\|_F = 1$ and set $Z := A^* B \in M_R(\C)$. By Cauchy--Schwarz on the $R$ diagonal entries of $Z$,
+\[
+  |\Tr(Z)|^2 \;\le\; R \sum_{i=1}^R |Z_{ii}|^2 \;\le\; R \|Z\|_F^2 \quad\Longrightarrow\quad \|Z\|_F^2 \;\ge\; \frac{|\Tr(Z)|^2}{R}.
+\]
+Because $R \ge 2$, the coefficient $1 - \frac{2}{R}$ is non-negative, and $|\Tr(Z)|^2 = |\langle A, B \rangle|^2 \le \|A\|_F^2 \|B\|_F^2 = 1$. Substituting into \eqref{eq:curvature-identity} yields
+\[
+  \big\|\Pi_{(2,2)}^{(R)}(A \otimes B)\big\|_2^2 \;=\; \frac{1 + |\Tr(Z)|^2 - 2\|Z\|_F^2}{3} \;\le\; \frac{1 + \left(1 - \frac{2}{R}\right)|\Tr(Z)|^2}{3} \;\le\; \frac{2(R-1)}{3R} \;<\; \frac{2}{3}.
+\]
+Equality holds at $A = B = R^{-1/2} I_R$, where $\|A\|_F = \|B\|_F = 1$, $|\Tr(Z)|^2 = 1$, and $\|Z\|_F^2 = 1/R$.
+
+\emph{Proof of (iii).} Substitute $D_{(2)} = 3$ and $M_{(2),2}(R)^2 = \frac{2(R-1)}{3R} < \frac{2}{3}$ into Proposition~\ref{prop:master}: for all $R \ge 2$, $\frac{D_{(2)}}{M_{(2),2}(R)^2 k} = \frac{9R}{2(R-1)k} > \frac{9}{2k}$ (and at $R = 2$, exactly $\frac{9}{k}$). Hence $\Phi_{(2),c}$ is $\NL$-$k$-$\mathrm{P}$ for all $c \le \frac{9-2k}{2k}$. At $k = 4$, $\frac{9-8}{8} = \frac{1}{8} > 0$, proving $K_{\NL}(2,1,4) \ge 5 > 4 = 2n$. Finally, for the $12$-element group $A_4 \subset \PSU(2)$ (represented by $12$ lifts in $\SU(2)$), $\det(U_i^* U_j) = 1$, and since $A_4$ is a projective unitary $2$-design (Theorem~\ref{thm:universal-design}),
+\[
+  \frac{1}{12} \sum_{g \in A_4} s_{(2)}(g)^2 \;=\; \int_{\SU(2)} \chi_1(U)^2\, dU \;=\; 1 \;=\; \frac{1}{12}\sum_{g \in A_4} \det(g)^2.
+\]
+Hence $\mathbf{1}_{12}^* \Phi_{(2),0}^{(12)}([U_i^* U_j]) \mathbf{1}_{12} = 12 \sum_{g \in A_4} (s_{(2)}(g)^2 - 1) = 0$, while $\Phi_{(2),0}$ is $\NL$-$\CP$ by Corollary~\ref{cor:schur-pos}; thus $c_*(12) = 0$ for $\Phi_{(2),c}$.
+\end{proof}
+
+\section{Formal Verification and Reproducibility Scope}\label{sec:verification}
+
+To ensure complete transparency and reproducibility, we separate explicitly what is formally verified in the Lean~4.36.0 kernel from what is verified by exact symbolic computation:
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Standalone Lean~4.36.0 Kernel Suite} (\texttt{lean/Nonlinear\allowbreak ChoiWeyl.lean}, \texttt{lean/Audit\allowbreak Axioms.lean}): Compiles under \texttt{lean -DwarningAsError=true} with zero Mathlib dependencies, zero \texttt{sorry}, zero floating-point arithmetic, and exclusively standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Across 30 exported theorems, it formally proves:
+  \begin{itemize}[nosep]
+    \item Binomial absorption, symmetry, central recurrence, exact $n=2$ dimension $d_{(r)}(2)=r+1$, and the all-$n$ exponential lower bound $n\binom{2n-1}{n} \ge 4^{n-1}$ (\texttt{half\_\allowbreak central\_\allowbreak binom\_\allowbreak exponential\_\allowbreak lb});
+    \item Exact multivariable Pieri identities for $n=2,3,4$, box-duality identity for $n=2,d=4$, strict monotonicity of $c_*(n,k) = \frac{n^2-k}{k}$, $n^2 > 2n$ for $n \ge 3$, and the Heisenberg--Weyl eigenvalue equivalence;
+    \item Finite-dimensional integer Cauchy--Schwarz (\texttt{sum\_\allowbreak sq\_\allowbreak le\_\allowbreak len\_\allowbreak mul\_\allowbreak sum\_\allowbreak sq}), the master curvature inequality $R(D+s-2t) \le 2(R-1)D < 2RD$ (\texttt{curvature\_\allowbreak norm\_\allowbreak master\_\allowbreak bound}), exact isotropic attainment, and $k=4$ break $\frac{9-2\cdot 4}{2\cdot 4} = \frac{1}{8} > 0$;
+    \item Exhaustive entrywise Peter--Weyl $2$-design orthogonality over $\Z[i]$ for all $100$ matrix-coefficient pairs of $A_4 \subset \PSU(2)$ (\texttt{a4\_\allowbreak proj\_\allowbreak 2design\_\allowbreak exact}), exact $A_4$ saturation of $\Phi_{(2),0}$ at $k=12$, and exact $\SO(3)$ spin-$j$ character sums proving $A_4$ ($2$-design, fails at $3$), $S_4$ ($3$-design, fails at $4$), and $A_5$ in $\Z[\phi]$ ($5$-design, fails at $6$);
+    \item Exhaustive Heisenberg--Weyl saturation $\det(U_i^* U_j)=1$ and $|\Tr(U_i^* U_j)|^2 = n^2\delta_{ij}$ for $n=2$ over $\Z[i]$ and $n=3$ over $\Z[\omega]$;
+    \item The strictly indefinite $n=3$ Schur-multiplier witness $M = 4I_3 - 3(J_3 - I_3)$ with $\mathbf{1}^T M \mathbf{1} = -6 < 0$ and sum-of-squares positivity of every $2 \times 2$ principal submatrix (\texttt{indefinite\_\allowbreak schur\_\allowbreak n3\_\allowbreak witness}).
+  \end{itemize}
+  \item \textbf{AST-Audited Zero-Float SymPy Suite} (\texttt{scripts/verify\_\allowbreak nonlinear\_\allowbreak choi\_\allowbreak weyl.py}, \texttt{tests/test\_\allowbreak nonlinear\_\allowbreak choi\_\allowbreak weyl.py}): Passes static AST audit (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, zero float literals/calls/NumPy/SciPy) and $6/6$ pytest checks, verifying: entrywise Peter--Weyl $2$-design ($A_4$) and $3$-design ($S_4$) orthogonality and direct non-covariant Choi-block isolation on $A_4$; exact factorization of $C_\Psi^{(\Sym^2)}$ and $C_\Psi^{(\bigwedge^2)}$ for Schur-multiplied quadratic maps ($n=2,3$); exact cyclotomic Heisenberg--Weyl saturation for $n=2,3,4,5$; Hook-Content dimensions for $n \le 8$; exact symbolic verification of \eqref{eq:curvature-identity} and \eqref{eq:curvature-norm} for $R=2,3$; and exact eigenvalue spectrum of the $12\times 12$ $A_4$ Gram matrix for $\Phi_{(2),0}$.
+\end{enumerate}
+The continuous analytic arguments (von Neumann's bicommutant theorem, Haar integration, von Neumann's trace inequality, and general Littlewood--Richardson naturality) are proved by hand in Sections~\ref{sec:universal}--\ref{sec:curvature}, with their finite combinatorial, algebraic, and design pillars machine-checked in Lean~4 and exact SymPy.
+
+\section{Open Problems for Future Research}\label{sec:open}
+
+Our results open three sharp, concrete problems connecting operator theory, algebraic combinatorics, and quantum $t$-designs:
+
+\begin{problem}[Exact value of $K_{\NL}(2, 1, 2)$ and $K_{\NL}(2, 1, 4)$]\label{prob:exact-n2}
+Theorems~\ref{thm:universal-design}, \ref{thm:adjoint-det}, and \ref{thm:curvature} establish the two-sided brackets
+\[
+  4 \;\le\; K_{\NL}(2,1,2) \;\le\; 12 \qquad\text{and}\qquad 5 \;\le\; K_{\NL}(2,1,4) \;\le\; 60.
+\]
+What are the exact values of $K_{\NL}(2,1,2)$ and $K_{\NL}(2,1,4)$? In particular, is $K_{\NL}(2,1,2) = 4$ (matching Heisenberg--Weyl saturation of $s_{(2)} - c\det$), or does there exist a non-covariant quadratic functional on $M_2(\C)$ requiring $k > 4$? Likewise, for $\Phi_{(2),c}$ in degree $4$, numerical optimization at rank $R=2$ suggests strict positivity up to $k=11$ with exact saturation at $A_4$ ($k=12$); does $K_{\NL}(2,1,4) \ge 12$ hold across all ranks $R \ge 2$?
+\end{problem}
+
+\begin{problem}[Asymptotic gap between $K_{\NL}(n,1,d)$ and projective unitary $d$-designs]\label{prob:design-gap}
+For fixed $n \ge 2$ and growing degree $d = rn$, Theorem~\ref{thm:box-duality} gives $K_{\NL}(n,1,d) = \Omega_n(d^{n-1})$, while projective unitary $d$-designs in $\PSU(n)$ have minimum cardinality $k_{\mathrm{design}}(n,d) = \Theta_n(d^{n^2-1})$ (scaling with the real dimension $n^2-1$ of $\PSU(n)$ \cite{RoyScott2009}). Can higher-rank Littlewood--Richardson families or non-covariant polynomial maps improve the exponent of $d$ from $n - 1$ toward $n^2 - 1$, or does $K_{\NL}(n,1,d)$ remain strictly smaller than $k_{\mathrm{design}}(n,d)$?
+\end{problem}
+
+\begin{problem}[Exact closed form of $M_{\mu,r}(R)$ for general rectangular boxes]\label{prob:LR-norm}
+Theorem~\ref{thm:adjoint-det} shows $M_{(1),1}(R) \equiv n^{-1/2}$ is constant in $R$, whereas Theorem~\ref{thm:curvature} shows $M_{(2),2}(R) = \sqrt{\frac{2(R-1)}{3R}}$ increases monotonically to $\sqrt{2/3} < 1$. Does $\sup_{R \ge n} M_{\mu,r}(R) < 1$ hold strictly for \emph{every} box-dual pair $(\mu, \mu^\vee)$ with $D_\mu \ge 2$, and what is the exact asymptotic limit $\lim_{R\to\infty} M_{(r),r}(R)$ for $n=2$ and general $r \ge 3$?
+\end{problem}
+
+\paragraph{Acknowledgments and AI Disclosure.}
+This work was conducted within the AIRR.SCIENCE autonomous research framework. Symbolic exploration, proof drafting, Lean~4 formalization, and verification scripts were developed with the assistance of Google Antigravity, with every formal proof machine-checked independently by the Lean~4.36.0 kernel and zero-float SymPy test suite. The author thanks sibling research threads in the AIRR family whose Schur-multiplier investigations \cite{ErikssonSchur2026} motivated Theorem~\ref{thm:schur-quad} and Question~(\textbf{Q1}).
+
+\begin{thebibliography}{10}
+
+\bibitem{AndoChoi1986}
+T.~And\^o and M.-D.~Choi, \emph{Non-linear completely positive maps}, in: Aspects of Positivity in Functional Analysis (R.~Nagel, U.~Schlotterbeck, and M.~P.~H.~Wolff, eds.), North-Holland Math.\ Stud.\ \textbf{122}, North-Holland, Amsterdam, 1986, pp.~3--13.
+
+\bibitem{BeltitaNeeb2012}
+D.~Belti\c{t}\u{a} and K.-H.~Neeb, \emph{Schur--Weyl theory for $C^*$-algebras}, Math.\ Nachr.\ \textbf{285} (2012), no.~10, 1170--1198.
+
+\bibitem{BeltonGuillotKharePutinar2016}
+A.~Belton, D.~Guillot, A.~Khare, and M.~Putinar, \emph{Matrix positivity preservers in fixed dimension.~I}, Adv.\ Math.\ \textbf{298} (2016), 325--368.
+
+\bibitem{Bhatia2007}
+R.~Bhatia, \emph{Positive Definite Matrices}, Princeton Series in Applied Mathematics, Princeton University Press, Princeton, NJ, 2007.
+
+\bibitem{Choi1975}
+M.-D.~Choi, \emph{Completely positive linear maps on complex matrices}, Linear Algebra Appl.\ \textbf{10} (1975), no.~3, 285--290.
+
+\bibitem{ErikssonSchur2026}
+L.~Eriksson, \emph{Schur multipliers, Kubo--Ando operator means, and nonlinear positivity thresholds}, AIRR.SCIENCE Archive \texttt{ARR-2026-509WYBT8PJ953AWW}, 2026.
+
+\bibitem{FultonHarris1991}
+W.~Fulton and J.~Harris, \emph{Representation Theory: A First Course}, Graduate Texts in Mathematics \textbf{129}, Springer-Verlag, New York, 1991.
+
+\bibitem{GoodmanWallach2009}
+R.~Goodman and N.~R.~Wallach, \emph{Symmetry, Representations, and Invariants}, Graduate Texts in Mathematics \textbf{255}, Springer, New York, 2009.
+
+\bibitem{GrossAudenaertEisert2007}
+D.~Gross, K.~Audenaert, and J.~Eisert, \emph{Evenly distributed unitaries: on the structure of unitary designs}, J.\ Math.\ Phys.\ \textbf{48} (2007), no.~5, 052104.
+
+\bibitem{HiaiSano2012}
+F.~Hiai and T.~Sano, \emph{Loewner matrices of matrix convex and monotone functions}, J.\ Math.\ Soc.\ Japan \textbf{64} (2012), no.~2, 343--364.
+
+\bibitem{MathOverflow211274}
+MathOverflow Question \#211274, \emph{Nonlinear $k$-positive maps and complete positivity of homogeneous matrix polynomials}, \url{https://mathoverflow.net/questions/211274}.
+
+\bibitem{RoyScott2009}
+A.~Roy and A.~J.~Scott, \emph{Unitary designs and codes}, Des.\ Codes Cryptogr.\ \textbf{53} (2009), no.~1, 13--31.
+
+\bibitem{SeymourZaslavsky1984}
+P.~D.~Seymour and T.~Zaslavsky, \emph{Averaging sets: a generalization of mean values and spherical designs}, Adv.\ Math.\ \textbf{52} (1984), no.~3, 213--240.
+
+\end{thebibliography}
+
+\end{document}
